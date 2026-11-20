@@ -17,6 +17,17 @@ El propósito de BunkerOS es demostrar la evolución arquitectónica de un siste
 
 ---
 
+## 👥 Integrantes del Equipo y Roles
+
+| Integrante | Rol | Responsabilidad Principal |
+| :--- | :--- | :--- |
+| **Luciano Ezequiel Salgado Bucco** (DNI: 43944385X) | **Arquitecto** | Diseño arquitectónico global, balance Edge-Cloud y especificación técnica |
+| **Ulviyya Hasanova** | **UX / UI** | Diseño e implementación de Dashboards (Node-RED Dashboard 2.0 y WebServer local) |
+| **Daniel Pérez Pérez** (DNI: 35666868D) | **DevOps** | Entornos de despliegue, Docker Compose, CI/CD y gestión de Brokers MQTT |
+| **Rubén Fernández Bastos** | **Data Engineer** | Modelado de datos JSON, ingestión de telemetría y reglas de procesamiento |
+
+---
+
 ## 🧭 Secciones de la Documentación
 
 * 📐 **[1. Arquitectura General](Arquitectura-General)**: Diagrama integral de capas, flujo de datos y componentes físicos/virtuales.
