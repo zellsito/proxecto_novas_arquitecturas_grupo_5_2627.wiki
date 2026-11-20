@@ -4,6 +4,13 @@
 
 BunkerOS implementa un modelo jerárquico **Edge-to-Cloud** que equilibra la capacidad de respuesta inmediata ante incidentes físicos (Edge) con la potencia de agregación, correlación de datos y supervisión remota (Cloud).
 
+### Diagrama de Arquitectura
+![Diagrama de Arquitectura BunkerOS](arq.svg)
+
+---
+
+### Representación Esquemática de Capas
+
 ```
 ========================================================================================================
                                        🌍 SERVICIOS EXTERNOS
