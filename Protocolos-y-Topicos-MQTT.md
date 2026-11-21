@@ -15,16 +15,24 @@ Para garantizar interoperabilidad y orden entre los microcontroladores ESP32 y e
 | `bunker/g5/telemetria/hidrico` | 0 | `false` | Nivel de reserva de agua (%) y estado de electroválvula |
 | `bunker/g5/telemetria/acceso` | 1 | `true` | Estado actual de la escotilla de entrada (`open` / `closed`) |
 
-### B. Eventos y Alertas Críticas (ESP32 $\rightarrow$ Node-RED)
+### B. Alertas Críticas (ESP32 $\rightarrow$ Node-RED)
 *Publicación instantánea al detectarse una anomalía física.*
 
 | Tópico | QoS | Retain | Descripción |
 | :--- | :--- | :--- | :--- |
 | `bunker/g5/alerta/fuga` | 1 | `true` | Alerta inmediata de agua en el suelo |
-| `bunker/g5/alerta/humo` | 1 | `true` | Alerta de detección de concentración peligrosa de gases |
-| `bunker/g5/alerta/escotilla` | 1 | `true` | Apertura no autorizada o fuera de horario |
+| `bunker/g5/alerta/hidrico` | 1 | `true` | Alerta inmediata cuando el nivel del tanque esta por debajo del 60% |
+| `bunker/g5/alerta/escotilla` | 1 | `true` | Apertura no autorizada |
 
-### C. Comandos y Control Remoto (Node-RED $\rightarrow$ ESP32)
+
+### C. Eventos (ESP32 $\rightarrow$ Node-RED)
+| `bunker/g5/evento/hidrico` | 0 | `false` | Cierre de la llave de paso del agua cuando alcanza el 100% |
+| `bunker/g5/evento/hidrico` | 1 | `true` | Apertura de la llave de paso del agua cuando se encuentra por debajo del 80% |
+| `bunker/g5/evento/ventilacion` | 0 | `false` | Apagado del ventilador |
+| `bunker/g5/evento/ventilacion` | 1 | `true` | Encendido del ventilador |
+
+
+### D. Comandos y Control Remoto (Node-RED $\rightarrow$ ESP32)
 *Enviados por el operador desde el Dashboard en la nube.*
 
 | Tópico | QoS | Retain | Descripción |
