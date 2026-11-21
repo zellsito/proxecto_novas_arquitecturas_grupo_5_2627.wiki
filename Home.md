@@ -35,3 +35,8 @@ El propósito de BunkerOS es demostrar la evolución arquitectónica de un siste
 * 📡 **[3. Protocolos y Tópicos MQTT](Protocolos-y-Topicos-MQTT)**: Catálogo oficial de tópicos, niveles de QoS y formatos JSON estándar.
 * 📶 **[4. Modo Offline y Acceso Local](Modo-Offline-Acceso-Local)**: Operación sin conexión a Internet y servidor web HTTP local del ESP32.
 * 🚀 **[5. Evolución por Fases](Evolucion-por-Fases)**: Cronograma y detalles técnicos de transición entre las 3 etapas académicas.
+## Práctica 1 · Integración con OpenWeatherMap
+
+Node-RED, desplegado en GitHub Codespaces, consulta cada 15 minutos el tiempo actual de Vigo y muestra el resultado en la tarjeta «Clima exterior» del dashboard de BunkerOS. En la prueba se mostraron 18 °C y niebla. Las lecturas interiores de la captura procedían de la simulación local.
+
+<img width="850" alt="Tarjeta Clima exterior de BunkerOS con el tiempo de Vigo" src="https://github.com/user-attachments/assets/2379a368-bab0-44a3-9ab1-71611027ca77" />
