@@ -45,11 +45,11 @@ A continuación se detalla el desglose de tareas técnicas desarrolladas con evi
   * Detección y erradicación de "código zombi" en hooks de inicialización (`On Start`).
   * Desacoplamiento de pasarelas locales y eliminación de bypasses en memoria (`flow.set`), obligando a que todo comando manual viaje por MQTT formal.
   * Corrección de valores hardcodeados para garantizar que el sistema funcione en cualquier entorno sin intervención manual.
-  * Documento de auditoría y comparativa formal de eventos en el repositorio: 📋 **[Ver Informe de Auditoría y Comparativa de Eventos (todo.md)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/fixing_bugs_zellsito_daniel/todo.md)**.
+  * Documento de auditoría y comparativa formal de eventos en el repositorio: 📋 **[Ver Informe de Auditoría y Comparativa de Eventos (reporte1.md)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/lucianosalgado/auditoria/reporte1.md)**.
 
 > ### 📸 Evidencia / Captura 3: Auditoría y Resolución de Conflictos
 > *Documento de auditoría y comparativa técnica disponible en:*
-> 📋 **[Ver Informe de Auditoría y Comparativa de Eventos en el Repositorio (todo.md)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/fixing_bugs_zellsito_daniel/todo.md)**
+> 📋 **[Ver Informe de Auditoría y Comparativa de Eventos en el Repositorio (reporte1.md)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/lucianosalgado/auditoria/reporte1.md)**
 
 ---
 
