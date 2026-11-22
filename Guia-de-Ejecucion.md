@@ -36,15 +36,15 @@ cp ./flows.json ./node_red_data/flows.json
 ---
 
 ### Paso 3: Iniciar Node-RED
-Inicia el servicio apuntando al directorio de datos:
+Inicia el servicio inyectando la credencial de OpenWeatherMap y apuntando al directorio de datos:
 
 ```bash
-node-red --userDir ./node_red_data
+OPENWEATHER_API_KEY="tu_api_key_aqui" node-red --userDir ./node_red_data
 ```
 
-*(Opcional: Si deseas sobreescribir variables por entorno:)*
+*(Opcional: Si además deseas personalizar el prefijo MQTT o el intervalo de simulación:)*
 ```bash
-MQTT_BASE_TOPIC=bunker/g5 SIMULATION_INTERVAL_SEC=10 node-red --userDir ./node_red_data
+OPENWEATHER_API_KEY="tu_api_key_aqui" MQTT_BASE_TOPIC=bunker/g5 SIMULATION_INTERVAL_SEC=10 node-red --userDir ./node_red_data
 ```
 
 ---
