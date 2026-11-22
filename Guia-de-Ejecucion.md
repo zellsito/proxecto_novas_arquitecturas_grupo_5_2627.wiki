@@ -60,15 +60,15 @@ MQTT_BASE_TOPIC=bunker/g5 SIMULATION_INTERVAL_SEC=10 node-red -u ~/.node-red
 
 ## 🌐 Paso 4: Acceso a las Interfaces
 
-Una vez iniciado Node-RED, se expondrán los siguientes servicios en el puerto `1880`:
+Una vez iniciado Node-RED, los servicios quedan disponibles a través del puerto `1880` (gestionado directamente desde la pestaña **Ports / Puertos** de GitHub Codespaces o mediante el dominio/IP de la instancia cloud):
 
-| Interfaz | URL Local / Codespaces | Propósito |
+| Interfaz | Ruta / Endpoint | Propósito |
 | :--- | :--- | :--- |
-| **Editor de Flujos (Admin)** | `http://localhost:1880` | Programación visual, inspección de nodos, debug y variables de entorno. |
-| **Centro de Control BunkerOS** | `http://localhost:1880/bunkeros/control` | Panel de supervisión en tiempo real (Dashboard 2.0), telemetría, alertas y mandos de control. |
+| **Editor de Flujos (Admin)** | `/` *(Puerto 1880)* | Programación visual, inspección de nodos, debug y variables de entorno. |
+| **Centro de Control BunkerOS** | `/bunkeros/control` *(o `/dashboard`)* | Panel de supervisión en tiempo real (Dashboard 2.0), telemetría, alertas y mandos de control. |
 
 > [!TIP]
-> En **GitHub Codespaces**, ve a la pestaña inferior **"Ports"** (Puertos), ubica el puerto `1880`, asegúrate de que la visibilidad sea *Public* si deseas compartirlo, y haz clic en el ícono de globo terráqueo para abrirlo en el navegador.
+> En **GitHub Codespaces**, ve a la pestaña inferior **"Ports"** (Puertos), ubica la fila del puerto `1880`, asegúrate de que el puerto esté reenviado (visibilidad *Public* para compartirlo si es necesario) y haz clic en el ícono de **abrir en el navegador** (globo terráqueo) o copia la URL pública generada (ej: `https://<codespace-id>-1880.app.github.dev`). Para ir al dashboard directamente, añade `/bunkeros/control` al final de dicha URL.
 
 ---
 
