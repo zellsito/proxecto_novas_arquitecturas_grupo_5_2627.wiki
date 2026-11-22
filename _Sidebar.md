@@ -6,6 +6,11 @@
 * **[4. Modo Offline y Acceso Local](Modo-Offline-Acceso-Local)**
 * **[5. Evolución por Fases](Evolucion-por-Fases)**
 * **[6. Defensa y Resiliencia](Defensa-y-Resiliencia)**
+* 🚀 **[Guía de Ejecución y Codespaces](Guia-de-Ejecucion)**
+
+---
+### 👤 Aportes Individuales
+* 💼 **[Luciano Salgado (Architect)](Aportes-Luciano-Salgado)**
 
 ---
 * 🔗 [Repositorio Principal](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627)

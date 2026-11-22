@@ -15,21 +15,25 @@ Para garantizar interoperabilidad y orden entre los microcontroladores ESP32 y e
 | `bunker/g5/telemetria/hidrico` | 0 | `false` | Nivel de reserva de agua (%) y estado de electroválvula |
 | `bunker/g5/telemetria/acceso` | 1 | `true` | Estado actual de la escotilla de entrada (`open` / `closed`) |
 
-### B. Alertas Críticas (ESP32 $\rightarrow$ Node-RED)
-*Publicación instantánea al detectarse una anomalía física.*
+### B. Alertas Críticas y Ambientales (ESP32 $\rightarrow$ Node-RED)
+*Publicación instantánea al detectarse una anomalía física, con retención (`retain: true`) para sincronizar a clientes nuevos y garantizar el ciclo de vida completo de cada incidencia.*
 
-| Tópico | QoS | Retain | Descripción |
-| :--- | :--- | :--- | :--- |
-| `bunker/g5/alerta/fuga` | 1 | `true` | Alerta inmediata de agua en el suelo |
-| `bunker/g5/alerta/hidrico` | 1 | `true` | Alerta inmediata cuando el nivel del tanque esta por debajo del 60% |
-| `bunker/g5/alerta/escotilla` | 1 | `true` | Apertura no autorizada |
+| Tópico | QoS | Retain | Evento Principal / Despeje | Descripción |
+| :--- | :--- | :--- | :--- | :--- |
+| `bunker/g5/alerta/fuga` | 1 | `true` | `WATER_LEAK_TRIGGERED` / `WATER_LEAK_CLEARED` | Alerta inmediata de agua en el suelo / Resolución de fuga |
+| `bunker/g5/alerta/hidrico` | 1 | `true` | `LOW_WATER_LEVEL` / `WATER_LEVEL_RECOVERED` | Alerta cuando el nivel del tanque está por debajo del 60% / Recuperación |
+| `bunker/g5/alerta/escotilla` | 1 | `true` | `UNAUTHORIZED_HATCH_OPEN` / `HATCH_ALERT_CLEARED` | Apertura no autorizada con perímetro armado / Perímetro asegurado |
+| `bunker/g5/alerta/temperatura` | 1 | `true` | `HIGH_TEMPERATURE` / `TEMPERATURE_NORMAL` | Alerta de temperatura elevada en cabina (>= 30 °C) / Normalizada |
+| `bunker/g5/alerta/humedad` | 1 | `true` | `HIGH_HUMIDITY` / `HUMIDITY_NORMAL` | Alerta de humedad relativa elevada (>= 70 %) / Normalizada |
 
 
-### C. Eventos (ESP32 $\rightarrow$ Node-RED)
-| `bunker/g5/evento/hidrico` | 0 | `false` | Cierre de la llave de paso del agua cuando alcanza el 100% |
-| `bunker/g5/evento/hidrico` | 1 | `true` | Apertura de la llave de paso del agua cuando se encuentra por debajo del 80% |
-| `bunker/g5/evento/ventilacion` | 0 | `false` | Apagado del ventilador |
-| `bunker/g5/evento/ventilacion` | 1 | `true` | Encendido del ventilador |
+### C. Eventos y Confirmaciones de Actuadores (ESP32 $\rightarrow$ Node-RED)
+| Tópico | QoS | Retain | Eventos Clave | Descripción |
+| :--- | :--- | :--- | :--- | :--- |
+| `bunker/g5/evento/hidrico` | 0 / 1 | `false` / `true` | `VALVE_CLOSED` / `VALVE_OPENED` | Cierre al 100% / Apertura por debajo del 80% |
+| `bunker/g5/evento/ventilacion` | 0 / 1 | `false` / `true` | `FAN_OFF` / `FAN_ON` | Apagado / Encendido del extractor de aire |
+| `bunker/g5/estado/actuadores` | 1 | `true` | `REJECTED_INTERLOCK`, `REJECTED_SAFETY_OVERRIDE` | Estado consolidado de modos (`AUTO`/`MANUAL`) y rechazos de comando |
+| `bunker/g5/evento/seguridad` | 1 | `true` | `ACCEPTED_ARM` / `ACCEPTED_DISARM` | Cambio de modo de protección perimetral |
 
 
 ### D. Comandos y Control Remoto (Node-RED $\rightarrow$ ESP32)
@@ -75,6 +79,20 @@ Para garantizar interoperabilidad y orden entre los microcontroladores ESP32 y e
   "event": "WATER_LEAK_TRIGGERED",
   "action_taken": "VALVE_CLOSED_IMMEDIATELY",
   "timestamp": "2026-11-20T14:31:05Z"
+}
+```
+
+### Alerta de Humedad / Temperatura (`bunker/g5/alerta/humedad` o `bunker/g5/alerta/temperatura`)
+```json
+{
+  "device_id": "esp32-env-01",
+  "severity": "WARNING",
+  "event": "HIGH_HUMIDITY",
+  "alert_id": "humedad",
+  "text": "Humedad elevada (>= 70 %)",
+  "active": true,
+  "value": 78.5,
+  "timestamp": "2026-11-22T14:40:00Z"
 }
 ```
 

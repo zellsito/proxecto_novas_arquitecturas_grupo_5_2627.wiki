@@ -19,12 +19,12 @@ El propósito de BunkerOS es demostrar la evolución arquitectónica de un siste
 
 ## 👥 Integrantes del Equipo y Roles
 
-| Integrante | Rol | Responsabilidad Principal |
-| :--- | :--- | :--- |
-| **Luciano Ezequiel Salgado Bucco** (DNI: 43944385X) | **Software Architect** | Diseño arquitectónico global, balance Edge-Cloud y especificación técnica |
-| **Ulviyya Hasanova** (NIE: Z3546129V) | **UX / UI** | Diseño e implementación de Dashboards (Node-RED Dashboard 2.0 y WebServer local) |
-| **Daniel Pérez Pérez** (DNI: 35666868D) | **DevOps** | Entornos de despliegue, Docker Compose, CI/CD y gestión de Brokers MQTT |
-| **Rubén Fernández Bastos** (DNI: 39494438B) | **Data Engineer** | Modelado de datos JSON, ingestión de telemetría y reglas de procesamiento |
+| Integrante | Rol | Responsabilidad Principal | Aportes Individuales |
+| :--- | :--- | :--- | :--- |
+| **Luciano Ezequiel Salgado Bucco** (DNI: 43944385X) | **Software Architect** | Diseño arquitectónico global, balance Edge-Cloud y especificación técnica | [Ver aportes y evidencias](Aportes-Luciano-Salgado) |
+| **Ulviyya Hasanova** (NIE: Z3546129V) | **UX / UI** | Diseño e implementación de Dashboards (Node-RED Dashboard 2.0 y WebServer local) | *(Pendiente)* |
+| **Daniel Pérez Pérez** (DNI: 35666868D) | **DevOps** | Entornos de despliegue, CI/CD y gestión de Brokers MQTT | *(Pendiente)* |
+| **Rubén Fernández Bastos** (DNI: 39494438B) | **Data Engineer** | Modelado de datos JSON, ingestión de telemetría y reglas de procesamiento | *(Pendiente)* |
 
 ---
 
@@ -35,6 +35,11 @@ El propósito de BunkerOS es demostrar la evolución arquitectónica de un siste
 * 📡 **[3. Protocolos y Tópicos MQTT](Protocolos-y-Topicos-MQTT)**: Catálogo oficial de tópicos, niveles de QoS y formatos JSON estándar.
 * 📶 **[4. Modo Offline y Acceso Local](Modo-Offline-Acceso-Local)**: Operación sin conexión a Internet y servidor web HTTP local del ESP32.
 * 🚀 **[5. Evolución por Fases](Evolucion-por-Fases)**: Cronograma y detalles técnicos de transición entre las 3 etapas académicas.
+* 🛡️ **[6. Defensa y Resiliencia](Defensa-y-Resiliencia)**: Justificación técnica frente a fallos catastróficos y preguntas clave para la defensa.
+* 🚀 **[Guía de Ejecución y Codespaces](Guia-de-Ejecucion)**: Instrucciones paso a paso para desplegar Node-RED y Dashboard 2.0.
+
+---
+
 ## Práctica 1 · Integración con OpenWeatherMap
 
 Node-RED, desplegado en GitHub Codespaces, consulta cada 15 minutos el tiempo actual de Vigo y muestra el resultado en la tarjeta «Clima exterior» del dashboard de BunkerOS. En la prueba se mostraron 18 °C y niebla. Las lecturas interiores de la captura procedían de la simulación local.

@@ -4,8 +4,18 @@
 
 BunkerOS implementa un modelo jerárquico **Edge-to-Cloud** que equilibra la capacidad de respuesta inmediata ante incidentes físicos (Edge) con la potencia de agregación, correlación de datos y supervisión remota (Cloud).
 
+### Tabla Resumen del Stack Tecnológico
+
+| Capa | Tecnologías | Propósito |
+| :--- | :--- | :--- |
+| **Cloud** | Node-RED (en Nube) + Dashboard 2.0 | Supervisión remota, reglas contextuales, histórico y control manual |
+| **Servicios Externos** | OpenWeatherMap API | Contexto meteorológico exterior (lluvia, tormenta, temperatura exterior) |
+| **Broker** | MQTT | Mensajería asíncrona, desacoplada y estandarizada bajo `bunker/g5/...` |
+| **Edge Gateway** | ESP32 (Wi-Fi + WebServer HTTP + ESP-NOW) | Puente Cloud/P2P e interfaz web de emergencia local |
+| **Edge Subterráneo** | ESP32 + Sensores/Actuadores físicos | Reflejos de latencia cero (< 5 ms) e interbloqueos de seguridad |
+
 ### Diagrama de Arquitectura
-![Diagrama de Arquitectura BunkerOS](arq.svg)
+![Diagrama de Arquitectura BunkerOS](img/arq.svg)
 
 ---
 
@@ -85,3 +95,41 @@ BunkerOS implementa un modelo jerárquico **Edge-to-Cloud** que equilibra la cap
   * Monitorea el nivel de reserva de agua potable en el tanque.
   * Supervisa el estado de la escotilla de acceso mediante sensor magnético (Reed switch).
   * Controla la electroválvula/servomotor de corte de agua.
+
+---
+
+## 3. Variables de Entorno y Configuración de Despliegue
+
+Para cumplir con las buenas prácticas de arquitectura y desacoplar la configuración del código fuente (evitando pisar flujos entre entornos locales, Codespaces y producción), el sistema se parametriza mediante **Variables de Entorno** (definidas en el sistema operativo / variables de ejecución o en el apartado `env` de los flujos de Node-RED):
+
+| Variable de Entorno | Tipo | Valor por Defecto | Propósito y Ámbito |
+| :--- | :--- | :--- | :--- |
+| `MQTT_BASE_TOPIC` | `string` | `bunker/g5` | **Prefijo base del bus MQTT**. Permite aislar entornos de desarrollo en brokers públicos compartidos (ej: `bunker/g5/dev_luciano`), evitando colisiones y tormentas de telemetría entre compañeros. En producción / Codespaces se establece en `bunker/g5`. |
+| `SIMULATION_INTERVAL_SEC` | `number` | `10` | **Frecuencia del reloj de simulación de telemetría Edge** (en segundos). Define la cadencia del pulso periódico en el nodo `Reloj de simulacion` (10s por defecto), gobernando la tasa de emisión de sensores ambientales e hídricos. |
+| `OPENWEATHER_API_KEY` | `string` | *(Requerida para clima en vivo)* | **Credencial de acceso a la API OpenWeatherMap**. Si no se suministra, el módulo emite aviso informativo en la UI sin bloquear el funcionamiento offline del búnker. |
+| `OPENWEATHER_CITY` | `string` | `Vigo,ES` | **Ubicación geográfica del refugio** para la consulta meteorológica externa (temperatura exterior, lluvia y riesgo de tormenta). Formato: `Ciudad,CódigoPaís`. |
+
+### Estrategia de Inyección y Despliegue Robusto (Zero-Config)
+El sistema implementa una arquitectura de configuración en capas (**defensiva y con tolerancia a fallos**), pensada para que cualquier evaluador pueda importar y desplegar `flows.json` directamente sin configurar variables previas en su sistema operativo:
+
+1. **Variables de Pestaña Nativas (`env` en `flows.json`):**
+   * Cada pestaña del flujo en Node-RED tiene sus variables embebidas con valores predeterminados operativos:
+     * Pestaña Meteorología: `OPENWEATHER_CITY = "Vigo,ES"` (y `OPENWEATHER_API_KEY` opcional).
+     * Pestañas Cloud, Edge y Centro de Control: `MQTT_BASE_TOPIC = "bunker/g5"`, `SIMULATION_INTERVAL_SEC = 10`
+2. **Fallback en Código JavaScript (`Function Nodes`):**
+   * En todas las funciones JavaScript, la lectura utiliza el operador de coalescencia / fallback seguro:
+     * `const baseTopic = (env.get("MQTT_BASE_TOPIC") || "bunker/g5").trim();`
+     * `const city = (env.get("OPENWEATHER_CITY") || "Vigo,ES").trim() || "Vigo,ES";`
+3. **Suscripción MQTT Robusta:**
+   * Dado que los nodos core MQTT de Node-RED resuelven `${VAR}` solo a nivel de sistema operativo y no en el scope de pestañas, las suscripciones y publicaciones por defecto están fijadas en el estándar oficial `bunker/g5/#`. Para cambiar de prefijo, se puede sobreescribir la variable de entorno a nivel de proceso del sistema o editar la pestaña de configuración.
+4. **Sobreescritura Externa Opcional (`.env` / OS):**
+   * Si se despliega en un entorno automatizado o contenedor, las variables del sistema operativo tienen prioridad máxima:
+     ```bash
+     MQTT_BASE_TOPIC=bunker/g5
+     SIMULATION_INTERVAL_SEC=10
+     OPENWEATHER_API_KEY=tu_api_key_aqui
+     OPENWEATHER_CITY=Vigo,ES
+     ```
+
+> [!TIP]
+> Para consultar la guía paso a paso con los comandos de instalación de Node-RED, Dashboard 2.0 y ejecución en GitHub Codespaces o Cloud, consulta: **[Guía de Ejecución y Puesta en Marcha](Guia-de-Ejecucion)**.

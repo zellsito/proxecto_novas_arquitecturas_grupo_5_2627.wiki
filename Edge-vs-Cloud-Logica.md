@@ -19,10 +19,10 @@ BunkerOS resuelve este problema mediante el patrón arquitectónico de **Jerarqu
 
 | Evento / Sensor | Acción en Edge (ESP32) | Acción en Cloud (Node-RED) | ¿Quién gana en conflicto? |
 | :--- | :--- | :--- | :--- |
-| **Detección de Fuga de Agua** | Cierra la válvula inmediatamente por hardware (< 5 ms). Activa alarma sonora. | Registra la incidencia histórica y envía alerta visual en Dashboard / notificación. | **Gana Edge.** La válvula queda en bloqueo local (*Interlock*). |
-| **Comando "Abrir Válvula" desde Dashboard** | Evalúa el estado del sensor de agua: si hay humedad residual, **rechaza el comando** y responde con `valve_error: interlock_active`. | Envía la orden `OPEN` por MQTT tras solicitud del operador. | **Gana Edge.** Previene inundaciones causadas por errores humanos. |
-| **Escotilla Abierta + Pronóstico de Tormenta** | Mantiene monitorizado el estado físico (abierta/cerrada) y actualiza el LCD local. | Consulta **OpenWeatherMap**. Si detecta tormenta/lluvia inminente y la escotilla está abierta, emite alerta preventiva prioritaria en Dashboard. | **Node-RED enriquece el contexto;** Edge solo reporta el estado físico. |
-| **Calidad de Aire / Temperatura Crítica** | Si la temperatura o humo superan el umbral letal, fuerza el encendido del extractor de aire localmente. | Visualiza gráficos de evolución temporal, calcula promedios y permite regular umbrales de confort cuando no hay emergencia. | **Gana Edge.** Prioridad de supervivencia. |
+| **Detección de Fuga de Agua** | Cierra la válvula inmediatamente por hardware (< 5 ms). Emite alerta MQTT `alerta/fuga`. | Registra la incidencia histórica en auditoría y actualiza el banner consolidado. | **Gana Edge.** La válvula queda en bloqueo local (*Interlock*). |
+| **Comando "Abrir Válvula" desde Dashboard** | Evalúa el estado del sensor de agua: si hay humedad residual, **rechaza el comando** y responde con `REJECTED_INTERLOCK`. | Envía la orden `OPEN` por MQTT tras solicitud del operador. | **Gana Edge.** Previene inundaciones causadas por errores humanos. |
+| **Escotilla Abierta + Pronóstico de Tormenta** | Mantiene monitorizado el estado físico (abierta/cerrada) y emite `alerta/escotilla` si está armada. | Consulta **OpenWeatherMap**. Si detecta tormenta/lluvia y escotilla abierta, emite alerta de correlación climática. | **Node-RED enriquece el contexto;** Edge reporta el estado físico. |
+| **Calidad de Aire / Temperatura y Humedad** | Detecta umbrales críticos locales (Temp >= 30 °C, Humedad >= 70 %) y emite alertas MQTT formales (`alerta/temperatura`, `alerta/humedad`). Fuerza ventilación. | Visualiza métricas, ingesta eventos en auditoría y no calcula umbrales falsos en la UI. | **Gana Edge.** Prioridad de supervivencia y fuente de verdad local. |
 
 ---
 
@@ -44,3 +44,4 @@ stateDiagram-v2
 ### Reglas de Implementación en Código:
 1. **Validación de Precondiciones:** Toda función de actuación en el ESP32 (ej: `setValveState(bool open)`) comprueba primero las banderas de emergencia locales (`isWaterDetected()`).
 2. **Confirmación de Estado (Feedback Loop):** El dashboard de Node-RED nunca asume que un actuador cambió de estado solo por haber enviado un comando. El dashboard solo actualiza la interfaz cuando recibe el tópico de telemetría de confirmación emitido por el ESP32 (`bunker/g5/telemetria/hidrico`).
+3. **Frontend Presentacional (Dumb View):** La interfaz de usuario no realiza evaluaciones matemáticas de umbrales ni genera alertas sintéticas. Consume directamente el array `alerts` y el histórico de `events` originados en el bus MQTT, garantizando que todos los clientes visualicen idéntica fuente de verdad.
