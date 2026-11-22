@@ -11,6 +11,9 @@
 ---
 ### 👤 Aportes Individuales
 * 💼 **[Luciano Salgado (Architect)](Aportes-Luciano-Salgado)**
+* 💻 **[Daniel Pérez (DevOps & Edge)](Aportes-Daniel-Perez)**
+* ☁️ **[Rubén Fernández (Data Engineer)](Aportes-Ruben-Fernandez)**
+* 🎨 **[Ulviyya Hasanova (UX/UI Lead)](Aportes-Ulviyya-Hasanova)**
 
 ---
 * 🔗 [Repositorio Principal](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627)

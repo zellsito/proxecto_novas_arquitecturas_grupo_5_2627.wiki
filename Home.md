@@ -22,10 +22,10 @@ El propósito de BunkerOS es demostrar la evolución arquitectónica de un siste
 
 | Integrante | Rol | Responsabilidad Principal | Aportes Individuales |
 | :--- | :--- | :--- | :--- |
-| **Luciano Ezequiel Salgado Bucco** (DNI: 43944385X) | **Software Architect** | Diseño arquitectónico global, balance Edge-Cloud y especificación técnica | [Ver aportes y evidencias](Aportes-Luciano-Salgado) |
-| **Ulviyya Hasanova** (NIE: Z3546129V) | **UX / UI** | Diseño e implementación de Dashboards (Node-RED Dashboard 2.0 y WebServer local) | [Ver diseño UX/UI y evidencias](Frontend%E2%80%90Dashboard%E2%80%90BunkerOS) |
-| **Daniel Pérez Pérez** (DNI: 35666868D) | **DevOps** | Entornos de despliegue, CI/CD y gestión de Brokers MQTT | *(Pendiente)* |
-| **Rubén Fernández Bastos** (DNI: 39494438B) | **Data Engineer** | Modelado de datos JSON, ingestión de telemetría y reglas de procesamiento | *(Pendiente)* |
+| **Luciano Ezequiel Salgado Bucco** (DNI: 43944385X) | **Software Architect** | Diseño arquitectónico global, balance Edge-Cloud y especificación técnica | [Ver](Aportes-Luciano-Salgado) |
+| **Ulviyya Hasanova** (NIE: Z3546129V) | **UX / UI** | Diseño e implementación de Dashboards (Node-RED Dashboard 2.0 y WebServer local) | [Ver](Aportes-Ulviyya-Hasanova) |
+| **Daniel Pérez Pérez** (DNI: 35666868D) | **DevOps** | Entornos de despliegue, CI/CD y gestión de Brokers MQTT | [Ver](Aportes-Daniel-Perez) |
+| **Rubén Fernández Bastos** (DNI: 39494438B) | **Data Engineer** | Modelado de datos JSON, ingestión de telemetría y reglas de procesamiento | [Ver](Aportes-Ruben-Fernandez) |
 
 ---
 

@@ -1,9 +1,17 @@
-# Diseño UX/UI y Dashboard de supervisión · BunkerOS
+# 👤 Aportes Individuales — Ulviyya Hasanova
 
-**Proyecto:** BunkerOS · Grupo 5  
-**Asignatura:** Novas Arquitecturas e Paradigmas IoT · Universidade de Vigo  
-**Responsable del diseño UX/UI:** Ulviyya Hasanova  
-**Versión documentada:** Fase 1 integrada · `flows.json` de `main` · 22/11/2026
+> **Rol:** UX / UI Specialist & Frontend Developer  
+> **NIE:** Z3546129V  
+> **Asignatura:** Novas Arquitecturas e Paradigmas IoT (Curso 2026 / 2027) — Grupo 5  
+> **Versión documentada:** Fase 1 integrada · `flows.json` de `main` · 22/11/2026  
+
+---
+
+## 📋 Resumen Ejecutivo de Contribuciones
+
+Como **UX / UI Specialist & Frontend Developer** del proyecto BunkerOS, mi responsabilidad principal abarcó la concepción, diseño e implementación integral del Dashboard de supervisión y control del refugio en **Node-RED Dashboard 2.0**, garantizando una jerarquía visual intuitiva para monitorización ambiental, control de actuadores, registro de auditoría y laboratorio de simulación.
+
+---
 
 ## 1. Objetivo del frontend
 
@@ -84,3 +92,7 @@ En la versión integrada de Fase 1 se comprobó que, ante una fuga de agua, el c
 Las capturas corresponden a la **Fase 1 con sensores y actuadores simulados**, ejecutada en un entorno de pruebas separado del MQTT compartido del grupo. Documentan el comportamiento de la interfaz y su integración con los flujos de simulación y backend. **No representan una validación de hardware físico ESP32 ni de la comunicación ESP-NOW**, previstas para fases posteriores.
 
 **Código de referencia:** [Flujo integrado de Node-RED (`flows.json`)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/flows.json).
+
+---
+
+[⬅️ Volver a la portada de la Wiki](Home)
