@@ -12,48 +12,39 @@ Esta guía detalla los pasos para desplegar y ejecutar el backend, el motor de r
 
 ---
 
-## 🛠️ Paso a Paso de Instalación
+## 🛠️ Paso a Paso de Instalación y Ejecución
 
-### Paso 1: Instalación de Node-RED y Dashboard 2.0
-Instala el runtime de Node-RED de forma global y el paquete oficial de **Dashboard 2.0** (`@flowfuse/node-red-dashboard`) dentro del directorio de configuración de usuario:
+### Paso 1: Instalar Node-RED
+Ejecuta en la terminal para instalar Node-RED de forma global:
 
 ```bash
-# 1. Instalar Node-RED globalmente
 npm install -g --unsafe-perm node-red
-
-# 2. Crear directorio de configuración e instalar Dashboard 2.0
-mkdir -p ~/.node-red
-cd ~/.node-red && npm install @flowfuse/node-red-dashboard
 ```
 
 ---
 
-### Paso 2: Cargar los Flujos del Proyecto (`flows.json`)
-Copia el archivo `flows.json` del repositorio al directorio de trabajo de Node-RED (o puedes importarlo después desde el editor web):
+### Paso 2: Instalar Dashboard 2.0 y Preparar Datos
+Instala el paquete de **Dashboard 2.0** en la carpeta de datos del proyecto (`node_red_data/`) y copia los flujos:
 
 ```bash
-# Si estás en GitHub Codespaces:
-cp /workspaces/proxecto_novas_arquitecturas_grupo_5_2627/flows.json ~/.node-red/flows.json
-
-# Si estás en una terminal local dentro del repositorio:
-cp ./flows.json ~/.node-red/flows.json
+mkdir -p ./node_red_data
+cd ./node_red_data && npm install @flowfuse/node-red-dashboard
+cd ..
+cp ./flows.json ./node_red_data/flows.json
 ```
 
 ---
 
 ### Paso 3: Iniciar Node-RED
-
-Inicia el servicio apuntando a la carpeta de configuración:
+Inicia el servicio apuntando al directorio de datos:
 
 ```bash
-node-red -u ~/.node-red
+node-red --userDir ./node_red_data
 ```
 
-#### Variables de Entorno Opcionales (Sobreescritura)
-Por defecto, el sistema viene configurado **Zero-Config** (toma `bunker/g5` y `Vigo,ES` automáticamente). Si deseas personalizar el prefijo MQTT o la cadencia de simulación sin tocar el editor, puedes anteponer las variables:
-
+*(Opcional: Si deseas sobreescribir variables por entorno:)*
 ```bash
-MQTT_BASE_TOPIC=bunker/g5 SIMULATION_INTERVAL_SEC=10 node-red -u ~/.node-red
+MQTT_BASE_TOPIC=bunker/g5 SIMULATION_INTERVAL_SEC=10 node-red --userDir ./node_red_data
 ```
 
 ---
