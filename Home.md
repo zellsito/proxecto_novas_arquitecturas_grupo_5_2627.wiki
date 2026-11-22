@@ -19,10 +19,11 @@ El propósito de BunkerOS es demostrar la evolución arquitectónica de un siste
 
 ## 👥 Integrantes del Equipo y Roles
 
+
 | Integrante | Rol | Responsabilidad Principal | Aportes Individuales |
 | :--- | :--- | :--- | :--- |
 | **Luciano Ezequiel Salgado Bucco** (DNI: 43944385X) | **Software Architect** | Diseño arquitectónico global, balance Edge-Cloud y especificación técnica | [Ver aportes y evidencias](Aportes-Luciano-Salgado) |
-| **Ulviyya Hasanova** (NIE: Z3546129V) | **UX / UI** | Diseño e implementación de Dashboards (Node-RED Dashboard 2.0 y WebServer local) | *(Pendiente)* |
+| **Ulviyya Hasanova** (NIE: Z3546129V) | **UX / UI** | Diseño e implementación de Dashboards (Node-RED Dashboard 2.0 y WebServer local) | [Ver diseño UX/UI y evidencias](Frontend%E2%80%90Dashboard%E2%80%90BunkerOS) |
 | **Daniel Pérez Pérez** (DNI: 35666868D) | **DevOps** | Entornos de despliegue, CI/CD y gestión de Brokers MQTT | *(Pendiente)* |
 | **Rubén Fernández Bastos** (DNI: 39494438B) | **Data Engineer** | Modelado de datos JSON, ingestión de telemetría y reglas de procesamiento | *(Pendiente)* |
 
@@ -41,7 +42,16 @@ El propósito de BunkerOS es demostrar la evolución arquitectónica de un siste
 ---
 
 ## Práctica 1 · Integración con OpenWeatherMap
+Node-RED, desplegado en GitHub Codespaces, consulta periódicamente la información meteorológica de Vigo y muestra el resultado en la tarjeta «Clima exterior» del dashboard de BunkerOS. El módulo meteorológico refleja las condiciones exteriores obtenidas desde OpenWeatherMap, mientras que las lecturas interiores mostradas en la interfaz proceden de la simulación local del sistema.
 
-Node-RED, desplegado en GitHub Codespaces, consulta cada 15 minutos el tiempo actual de Vigo y muestra el resultado en la tarjeta «Clima exterior» del dashboard de BunkerOS. En la prueba se mostraron 18 °C y niebla. Las lecturas interiores de la captura procedían de la simulación local.
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/7626d744-8ec1-4cf7-b9bb-e961f2ae40fe">
+    <img src="https://github.com/user-attachments/assets/7626d744-8ec1-4cf7-b9bb-e961f2ae40fe"
+         alt="Dashboard BunkerOS - Vista general en operación normal"
+         width="900" />
+  </a>
+</p>
 
-<img width="850" alt="Tarjeta Clima exterior de BunkerOS con el tiempo de Vigo" src="https://github.com/user-attachments/assets/2379a368-bab0-44a3-9ab1-71611027ca77" />
+<p align="center">
+  <em>Figura. Vista general del Dashboard integrado de BunkerOS en operación normal. Se muestran el estado del refugio, la información meteorológica de Vigo, los sensores ambientales y los controles de actuadores.</em>
+</p>
