@@ -6,6 +6,7 @@
 * **[4. Modo Offline y Acceso Local](Modo-Offline-Acceso-Local)**
 * **[5. Evolución por Fases](Evolucion-por-Fases)**
 * **[6. Defensa y Resiliencia](Defensa-y-Resiliencia)**
+* ⚙️ **[Implementación en Node-RED](Nodered)**
 * 🚀 **[Guía de Ejecución y Codespaces](Guia-de-Ejecucion)**
 
 ---

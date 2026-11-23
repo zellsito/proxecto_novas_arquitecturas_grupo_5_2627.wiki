@@ -37,6 +37,7 @@ El propósito de BunkerOS es demostrar la evolución arquitectónica de un siste
 * 📶 **[4. Modo Offline y Acceso Local](Modo-Offline-Acceso-Local)**: Operación sin conexión a Internet y servidor web HTTP local del ESP32.
 * 🚀 **[5. Evolución por Fases](Evolucion-por-Fases)**: Cronograma y detalles técnicos de transición entre las 3 etapas académicas.
 * 🛡️ **[6. Defensa y Resiliencia](Defensa-y-Resiliencia)**: Justificación técnica frente a fallos catastróficos y preguntas clave para la defensa.
+* ⚙️ **[Implementación en Node-RED](Nodered)**: Explicación detallada de los 4 flujos de trabajo, comunicación WebSocket, ingesta meteorológica, simulación Edge y reglas de interbloqueo.
 * 🚀 **[Guía de Ejecución y Codespaces](Guia-de-Ejecucion)**: Instrucciones paso a paso para desplegar Node-RED y Dashboard 2.0.
 
 ---
