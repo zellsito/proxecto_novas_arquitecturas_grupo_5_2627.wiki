@@ -7,91 +7,86 @@
 
 ---
 
+
 ## 📋 Resumen Ejecutivo de Contribuciones
 
-Como **UX / UI Specialist & Frontend Developer** del proyecto BunkerOS, mi responsabilidad principal abarcó la concepción, diseño e implementación integral del Dashboard de supervisión y control del refugio en **Node-RED Dashboard 2.0**, garantizando una jerarquía visual intuitiva para monitorización ambiental, control de actuadores, registro de auditoría y laboratorio de simulación.
+Como responsable del **diseño UX/UI y desarrollo frontend** de BunkerOS, mi contribución se centró en el diseño y la implementación del **Dashboard de supervisión del refugio** con **Node-RED Dashboard 2.0**. La interfaz organiza en una vista coherente el estado del sistema, las mediciones ambientales, los actuadores, la meteorología, las gráficas y el registro de eventos.
+
+La propuesta facilita la lectura de estados normales y situaciones críticas mediante una jerarquía visual clara, indicadores diferenciados y avisos contextuales. La versión integrada de Fase 1 conecta el frontend con los flujos de backend y simulación desarrollados en el proyecto.
+
+A continuación se presentan las decisiones de interfaz, su integración y las evidencias funcionales obtenidas durante las pruebas.
 
 ---
 
-## 1. Objetivo del frontend
+## 🎨 1. Diseño UX/UI y Organización de la Información
 
-El Dashboard de BunkerOS reúne en una sola interfaz la información necesaria para supervisar el refugio: estado general, sensores, meteorología, actuadores, evolución de las mediciones y registro de eventos. También permite solicitar acciones de control y activar escenarios de prueba desde el laboratorio de simulación.
+La estructura visual sigue el orden de consulta: primero el estado general, después las mediciones y acciones disponibles, y finalmente el histórico y las pruebas.
 
-La interfaz está implementada con **Node-RED Dashboard 2.0**. En la versión integrada, la presentación se organiza en el flujo **`P1 · Centro de Control`**, que recibe el estado consolidado desde el backend. La simulación de sensores y la lógica de actuación se encuentran en el flujo **`P1 · Edge: ESP32 Coordinador & Sensores`**; el procesamiento de datos MQTT se organiza en **`P1 · Cloud: Ingesta & Correlación OWM`**.
+| Módulo de la interfaz | Información presentada |
+| :--- | :--- |
+| **Estado general del refugio** | Situación actual y contadores de alertas activas, críticas y avisos. |
+| **Meteorología exterior** | Condiciones exteriores de Vigo en una tarjeta diferenciada. |
+| **Monitorización ambiental y recursos** | Temperatura, humedad relativa, reserva de agua, escotilla y detección de fugas. |
+| **Actuadores · confirmación MQTT** | Estados y controles del extractor, válvula de agua y seguridad perimetral. |
+| **Evolución de las mediciones** | Gráficas de temperatura, humedad y disponibilidad de agua con umbrales de prueba. |
+| **Auditoría y eventos de seguridad** | Registro de actividad reciente y avisos del sistema. |
+| **Laboratorio de Inyección de Eventos** | Cinco escenarios de prueba y restablecimiento de la normalidad. |
 
-## 2. Organización de la interfaz
+- **Estados visuales:** identificación de las condiciones **NORMAL**, **AVISO** y **CRÍTICA** mediante etiquetas y estilos diferenciados.
+- **Mensajes contextuales:** aviso de **«Bloqueo de seguridad activo»** junto a la válvula cuando existe una fuga de agua.
+- **Coherencia visual:** tarjetas agrupadas por función, tipografía jerarquizada y gráficos presentados con referencias de umbrales de prueba.
 
-El diseño presenta la información de forma jerárquica para identificar rápidamente el estado del sistema y consultar los detalles de cada módulo.
+---
 
-| Zona del Dashboard | Información mostrada |
-|---|---|
-| **Estado general del refugio** | Estado normal o incidencia crítica; contadores de alertas activas, críticas y avisos |
-| **Módulo meteorológico** | Condiciones exteriores de Vigo |
-| **Monitorización ambiental y recursos** | Temperatura, humedad relativa, reserva de agua, escotilla y detección de fugas |
-| **Actuadores · confirmación MQTT** | Estado del extractor, válvula de agua y seguridad perimetral; controles correspondientes |
-| **Evolución de las mediciones** | Gráficas de temperatura, humedad y disponibilidad de agua |
-| **Auditoría y eventos de seguridad** | Actividad reciente y avisos del sistema |
-| **Laboratorio de Inyección de Eventos** | Cinco condiciones de simulación y opción de restablecer la normalidad |
+## 🖥️ 2. Implementación del Frontend e Integración con Node-RED
 
-La interfaz distingue visualmente los estados **NORMAL**, **AVISO** y **CRÍTICA**. Cuando existe una fuga de agua, muestra un aviso específico de **bloqueo de seguridad** junto al control de la válvula.
+- **Interfaz de supervisión:** desarrollo del Dashboard con **Node-RED Dashboard 2.0**, incluyendo panel de estado, tarjetas, controles, gráficas, auditoría y vistas de simulación.
+- **Separación de responsabilidades en la versión integrada:**
+  - `P1 · Centro de Control`: presentación del Dashboard y recepción del estado consolidado.
+  - `P1 · Edge: ESP32 Coordinador & Sensores`: sensores virtuales y lógica de actuación simulada.
+  - `P1 · Cloud: Ingesta & Correlación OWM`: procesamiento de mensajes MQTT y consolidación de información para el panel.
+- **Controles y confirmación:** el frontend permite solicitar acciones; los estados que muestra corresponden a la información procesada por el sistema, no a una suposición basada únicamente en la pulsación de un botón.
+- **Representación de datos:** las gráficas visualizan la evolución de temperatura, humedad relativa y reserva de agua, junto a sus umbrales de prueba.
 
-## 3. Evidencias visuales
+---
 
-### 3.1. Operación normal
+## 🧪 3. Pruebas de Interfaz y Evidencias Visuales
+
+- **Restablecimiento de normalidad:** `Operación normal`, **0 alertas activas**, **0 críticas** y **0 avisos**.
+- **Incidencias simultáneas:** activación de temperatura alta, humedad alta, reserva baja, escotilla abierta y fuga de agua; **5 alertas**, **2 críticas** y **3 avisos**.
+- **Respuesta ante fuga:** aviso de seguridad y válvula en estado `CLOSED`.
+- **Solicitud de apertura durante una fuga:** rechazo con `REJECTED_INTERLOCK`, reflejado en auditoría como **«Comando rechazado: Interbloqueo de seguridad por fuga activo»**.
+- **Información complementaria:** representación de meteorología de Vigo, evolución de mediciones y estados de actuadores.
+
+### 3.1. Dashboard en operación normal
 
 <p align="center">
   <a href="https://github.com/user-attachments/assets/d10ec449-18ed-43d7-a577-14c2fcab796c">
-    <img
-      src="https://github.com/user-attachments/assets/d10ec449-18ed-43d7-a577-14c2fcab796c"
-      alt="BunkerOS - Dashboard en operación normal"
-      width="900"
-    />
+    <img src="https://github.com/user-attachments/assets/d10ec449-18ed-43d7-a577-14c2fcab796c" alt="BunkerOS: Dashboard integrado en operación normal" width="780" />
   </a>
 </p>
+<p align="center"><em>Figura 1. Vista general de BunkerOS en operación normal: sensores, actuadores, gráficas, auditoría y laboratorio de simulación.</em></p>
 
-*Figura 1. Vista completa de BunkerOS en operación normal, con cero alertas activas, indicadores ambientales, actuadores, gráficas, auditoría y laboratorio de simulación.*
-
-En la captura, el sistema muestra **Operación normal**, con **0 alertas activas, 0 críticas y 0 avisos**. Los cinco indicadores están en estado normal; la escotilla aparece cerrada, no se detecta fuga y la válvula está abierta.
-
-### 3.2. Incidencias simultáneas
+### 3.2. Dashboard con incidencias simultáneas
 
 <p align="center">
   <a href="https://github.com/user-attachments/assets/e8e783f2-92df-4997-a1cd-22d89ef041ce">
-    <img
-      src="https://github.com/user-attachments/assets/e8e783f2-92df-4997-a1cd-22d89ef041ce"
-      alt="BunkerOS - Incidencias simultáneas y bloqueo de seguridad"
-      width="900"
-    />
+    <img src="https://github.com/user-attachments/assets/e8e783f2-92df-4997-a1cd-22d89ef041ce" alt="BunkerOS: cinco incidencias simultáneas y bloqueo de seguridad" width="780" />
   </a>
 </p>
+<p align="center"><em>Figura 2. Cinco escenarios activos en Fase 1, con incidencia crítica y bloqueo de seguridad de la válvula.</em></p>
 
+> **Alcance:** evidencias de la **Fase 1 con sensores y actuadores simulados**, obtenidas en un entorno de pruebas separado del MQTT compartido. No constituyen validación de hardware ESP32 ni de la comunicación ESP-NOW de fases posteriores.
 
-*Figura 2. Prueba con cinco condiciones simultáneas: temperatura alta, humedad alta, reserva baja, escotilla abierta y fuga de agua.*
+---
 
-En este escenario, el panel muestra **5 alertas activas (2 críticas y 3 avisos)**. El extractor figura encendido y la válvula de agua permanece en estado **`CLOSED`**. La interfaz muestra el aviso **«Bloqueo de seguridad activo»** durante la fuga.
+## 📁 4. Artefactos y Código Entregado
 
-## 4. Interacción y respuesta del sistema
-
-Los controles del Dashboard permiten solicitar acciones sobre el extractor, la válvula y la seguridad perimetral. El estado que se presenta al usuario procede de los mensajes procesados por el sistema; no se debe interpretar una pulsación como una confirmación automática del cambio físico o simulado.
-
-En la versión integrada de Fase 1 se comprobó que, ante una fuga de agua, el coordinador simulado mantiene la válvula cerrada y rechaza las solicitudes de apertura con **`REJECTED_INTERLOCK`**. El rechazo se reflejó en el registro de eventos como **«Comando rechazado: Interbloqueo de seguridad por fuga activo»**.
-
-## 5. Pruebas verificadas
-
-| Prueba | Resultado observado |
-|---|---|
-| Restablecimiento de normalidad | 0 alertas activas; sensores en estado normal |
-| Cinco condiciones simultáneas | 5 alertas visibles: 2 críticas y 3 avisos |
-| Fuga de agua | Alerta crítica y válvula `CLOSED` |
-| Solicitud de apertura durante una fuga | Comando rechazado por interbloqueo; evento registrado |
-| Meteorología y gráficas | Datos de Vigo y evolución de mediciones visibles |
-| Supervisión de actuadores | Estados y controles del extractor, válvula y perímetro visibles |
-
-## 6. Alcance de la evidencia
-
-Las capturas corresponden a la **Fase 1 con sensores y actuadores simulados**, ejecutada en un entorno de pruebas separado del MQTT compartido del grupo. Documentan el comportamiento de la interfaz y su integración con los flujos de simulación y backend. **No representan una validación de hardware físico ESP32 ni de la comunicación ESP-NOW**, previstas para fases posteriores.
-
-**Código de referencia:** [Flujo integrado de Node-RED (`flows.json`)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/flows.json).
+- **Archivos del frontend e integración:**
+  - 📄 [**BunkerOS_dashboard.json** — Dashboard UX/UI individual](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/ulviyyahasanova/BunkerOS_dashboard.json): desarrollo individual del panel en Node-RED Dashboard 2.0.
+  - 📄 [**BunkerOS_WIKI_ALINEADO.json** — Integración alineada con la Wiki](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/ulviyyahasanova/integracion/BunkerOS_WIKI_ALINEADO.json): versión preparada con los tópicos MQTT documentados.
+  - 📄 [**flows.json** — Flujo integrado de Fase 1](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/flows.json): implementación conjunta utilizada como referencia para las capturas y pruebas finales.
+- **Evidencias de interfaz:** capturas de funcionamiento normal y activación de cinco incidencias incluidas en el apartado 3.
 
 ---
 
