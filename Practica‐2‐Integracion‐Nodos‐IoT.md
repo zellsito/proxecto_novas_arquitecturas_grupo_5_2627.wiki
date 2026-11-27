@@ -21,7 +21,8 @@ Se presentan los diseños electrónicos de un nodo del proyecto, incluyendo las 
 
 **📸 Vista Breadboard**
 
-[(https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Breadboard.png)]
+![https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Breadboard.png]
+
 
 **📸 Vista Schematic**
 
