@@ -11,7 +11,7 @@
 
 ---
 ###  Páginas
-* 🔧 **[Práctica 2 — Integración Nodos IoT](Practica-2-Integracion-Nodos-IoT)**
+* 🔧 **[Práctica 2 — Integración Nodos IoT](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/wiki/Practica%E2%80%902%E2%80%90Integracion%E2%80%90Nodos%E2%80%90IoT)**
 
 ---
 ### 🔌 Nodos
