@@ -21,18 +21,18 @@ Se presentan los diseños electrónicos de un nodo del proyecto, incluyendo las 
 
 **📸 Vista Breadboard**
 
-![https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Breadboard.png]
+![Montaje Breadboard del nodo hídrico](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Breadboard.png)
 
 
 **📸 Vista Schematic**
 
-[Insertar captura del esquemático]
+![Esquema eléctrico del nodo hídrico](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Schematic.png)
 
 **📸 Vista PCB**
 
-[Insertar captura del diseño PCB]
+![Diseño PCB del nodo hídrico](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/PCB.png)
 
-**Archivo fuente de Fritzing:** [Enlace al archivo .fzz del repositorio]
+**Archivo fuente de Fritzing:** ![Enlace al archivo .fzz del repositorio](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/BunkerOS_NodoHidrico_v3.fzz)
 
 
 
