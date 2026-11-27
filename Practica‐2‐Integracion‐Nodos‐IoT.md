@@ -32,7 +32,6 @@ Se presentan los diseños electrónicos de un nodo del proyecto, incluyendo las 
 
 ![Diseño PCB del nodo hídrico](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/PCB.png)
 
-**Archivo fuente de Fritzing:** ![Archivo Fuente Fritzing](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/BunkerOS_NodoHidrico_v3.fzz)
 
 
 
