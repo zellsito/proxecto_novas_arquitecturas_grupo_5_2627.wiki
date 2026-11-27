@@ -3,11 +3,11 @@
 
 Diseñar, construir e integrar los nodos IoT físicos de BunkerOS con la arquitectura Cloud desarrollada en la Práctica 1.
 
-Se realizará el diseño electrónico de los nodos, su montaje físico y la comunicación bidireccional mediante MQTT, permitiendo supervisar mediciones y controlar actuadores desde Node-RED.
+Se realizará el diseño electrónico de uno de los nodos, su montaje físico y la comunicación bidireccional mediante MQTT, permitiendo supervisar mediciones y controlar actuadores desde Node-RED.
 
 ---
 
-## 🛠️ 1. Diseño de los nodos IoT mediante Fritzing 
+## 🛠️ 1. Diseño del nodo IoT mediante Fritzing 
 
 Se presentan los diseños electrónicos de un nodo del proyecto, incluyendo las tres vistas solicitadas: **Breadboard, Schematic y PCB**.
 
@@ -36,7 +36,7 @@ Se presentan los diseños electrónicos de un nodo del proyecto, incluyendo las 
 
 
 
-## 🔌 2. Construcción de los nodos IoT con hardware real 
+## 🔌 2. Construcción del nodo IoT con hardware real 
 
 En esta sección se documentará el montaje físico de los nodos diseñados en el apartado anterior.
 
@@ -48,7 +48,7 @@ En esta sección se documentará el montaje físico de los nodos diseñados en e
 
 ---
 
-## 📡 3. Conexión de los nodos IoT con Node-RED mediante MQTT (0,2 puntos)
+## 📡 3. Conexión del nodo IoT con Node-RED mediante MQTT (0,2 puntos)
 
 Se implementará la comunicación entre los ESP32 y la instancia Cloud de Node-RED utilizando MQTT.
 
@@ -64,7 +64,7 @@ Los nodos publicarán mediciones en los topics definidos por el equipo, permitie
 
 ---
 
-## 🎛️ 4. Control remoto de actuadores desde Node-RED (0,2 puntos)
+## 🎛️ 4. Control remoto de actuadores simulados desde Node-RED 
 
 Se implementará el control de los actuadores simulados mediante comandos enviados desde el dashboard remoto.
 
