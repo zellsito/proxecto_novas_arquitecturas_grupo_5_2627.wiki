@@ -10,6 +10,10 @@
 * 🚀 **[Guía de Ejecución y Codespaces](Guia-de-Ejecucion)**
 
 ---
+###  Páginas
+* 🔧 **[Práctica 2 — Integración Nodos IoT](Practica-2-Integracion-Nodos-IoT)**
+
+---
 ### 🔌 Nodos
 * 💧 **[ESP32 Hídrico](ESP32-Hidrico)**
 
