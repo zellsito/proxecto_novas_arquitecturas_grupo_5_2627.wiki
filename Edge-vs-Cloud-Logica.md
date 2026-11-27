@@ -22,7 +22,7 @@ BunkerOS resuelve este problema mediante el patrón arquitectónico de **Jerarqu
 | **Detección de Fuga de Agua** | Cierra la válvula inmediatamente por hardware (< 5 ms). Emite alerta MQTT `alerta/fuga`. | Registra la incidencia histórica en auditoría y actualiza el banner consolidado. | **Gana Edge.** La válvula queda en bloqueo local (*Interlock*). |
 | **Comando "Abrir Válvula" desde Dashboard** | Evalúa el estado del sensor de agua: si hay humedad residual, **rechaza el comando** y responde con `REJECTED_INTERLOCK`. | Envía la orden `OPEN` por MQTT tras solicitud del operador. | **Gana Edge.** Previene inundaciones causadas por errores humanos. |
 | **Escotilla Abierta + Pronóstico de Tormenta** | Mantiene monitorizado el estado físico (abierta/cerrada) y emite `alerta/escotilla` si está armada. | Consulta **OpenWeatherMap**. Si detecta tormenta/lluvia y escotilla abierta, emite alerta de correlación climática. | **Node-RED enriquece el contexto;** Edge reporta el estado físico. |
-| **Calidad de Aire / Temperatura y Humedad** | Detecta umbrales críticos locales (Temp >= 30 °C, Humedad >= 70 %) y emite alertas MQTT formales (`alerta/temperatura`, `alerta/humedad`). Fuerza ventilación. | Visualiza métricas, ingesta eventos en auditoría y no calcula umbrales falsos en la UI. | **Gana Edge.** Prioridad de supervivencia y fuente de verdad local. |
+| **Calidad de Aire / Temperatura y Humedad** | Detecta umbrales críticos locales (Temp >= 25 °C, Humedad >= 70 %) y emite alertas MQTT formales (`alerta/temperatura`, `alerta/humedad`). Fuerza ventilación. | Visualiza métricas, ingesta eventos en auditoría y no calcula umbrales falsos en la UI. | **Gana Edge.** Prioridad de supervivencia y fuente de verdad local. |
 
 ---
 

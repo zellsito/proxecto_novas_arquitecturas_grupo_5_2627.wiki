@@ -36,16 +36,19 @@ cp ./flows.json ./node_red_data/flows.json
 ---
 
 ### Paso 3: Iniciar Node-RED
-Inicia el servicio inyectando la credencial de OpenWeatherMap y apuntando al directorio de datos:
+Inicia el servicio inyectando la credencial de OpenWeatherMap, apuntando al directorio de datos y cargando el archivo `settings.js` de la raíz (que deriva automáticamente los tópicos MQTT a partir de `MQTT_BASE_TOPIC`):
 
 ```bash
-OPENWEATHER_API_KEY="tu_api_key_aqui" node-red --userDir ./node_red_data
+OPENWEATHER_API_KEY="tu_api_key_aqui" node-red --userDir ./node_red_data -s ./settings.js
 ```
 
 *(Opcional: Si además deseas personalizar el prefijo MQTT o el intervalo de simulación:)*
 ```bash
-OPENWEATHER_API_KEY="tu_api_key_aqui" MQTT_BASE_TOPIC=bunker/g5 SIMULATION_INTERVAL_SEC=10 node-red --userDir ./node_red_data
+OPENWEATHER_API_KEY="tu_api_key_aqui" MQTT_BASE_TOPIC=bunker/g5 SIMULATION_INTERVAL_SEC=10 node-red --userDir ./node_red_data -s ./settings.js
 ```
+
+> [!NOTE]
+> **Ejecución local con Docker:** si trabajas en local con Docker Compose, basta con configurar tu `.env` (con `OPENWEATHER_API_KEY` y opcionalmente `MQTT_BASE_TOPIC`) y correr `docker compose up -d`. El archivo `docker-compose.yml` monta automáticamente `./settings.js` sobre `/data/settings.js`.
 
 ---
 

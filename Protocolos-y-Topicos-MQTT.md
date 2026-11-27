@@ -23,7 +23,7 @@ Para garantizar interoperabilidad y orden entre los microcontroladores ESP32 y e
 | `bunker/g5/alerta/fuga` | 1 | `true` | `WATER_LEAK_TRIGGERED` / `WATER_LEAK_CLEARED` | Alerta inmediata de agua en el suelo / Resolución de fuga |
 | `bunker/g5/alerta/hidrico` | 1 | `true` | `LOW_WATER_LEVEL` / `WATER_LEVEL_RECOVERED` | Alerta cuando el nivel del tanque está por debajo del 60% / Recuperación |
 | `bunker/g5/alerta/escotilla` | 1 | `true` | `UNAUTHORIZED_HATCH_OPEN` / `HATCH_ALERT_CLEARED` | Apertura no autorizada con perímetro armado / Perímetro asegurado |
-| `bunker/g5/alerta/temperatura` | 1 | `true` | `HIGH_TEMPERATURE` / `TEMPERATURE_NORMAL` | Alerta de temperatura elevada en cabina (>= 30 °C) / Normalizada |
+| `bunker/g5/alerta/temperatura` | 1 | `true` | `HIGH_TEMPERATURE` / `TEMPERATURE_NORMAL` | Alerta de temperatura elevada en cabina (>= 25 °C) / Normalizada |
 | `bunker/g5/alerta/humedad` | 1 | `true` | `HIGH_HUMIDITY` / `HUMIDITY_NORMAL` | Alerta de humedad relativa elevada (>= 70 %) / Normalizada |
 
 
@@ -41,8 +41,9 @@ Para garantizar interoperabilidad y orden entre los microcontroladores ESP32 y e
 
 | Tópico | QoS | Retain | Descripción |
 | :--- | :--- | :--- | :--- |
-| `bunker/g5/control/valvula` | 1 | `false` | Orden manual para abrir o cerrar la válvula de suministro |
-| `bunker/g5/control/ventilacion` | 1 | `false` | Forzado manual del extractor de aire |
+| `bunker/g5/control/valvula` | 1 | `false` | Orden manual para abrir, cerrar o poner en `AUTO` la válvula de suministro |
+| `bunker/g5/control/ventilacion` | 1 | `false` | Forzado manual (`ON` / `OFF` / `AUTO`) del extractor de aire |
+| `bunker/g5/control/seguridad` | 1 | `false` | Armado o desarmado del perímetro (`ARM` / `DISARM`) |
 
 ---
 
@@ -105,3 +106,30 @@ Para garantizar interoperabilidad y orden entre los microcontroladores ESP32 y e
   "timestamp": "2026-11-20T14:35:00Z"
 }
 ```
+
+---
+
+## 3. Jerarquía de Tópicos y Transición hacia el ESP32 Gateway
+
+### Árbol Jerárquico del Bus MQTT
+Todos los tópicos siguen una estructura jerárquica de tres niveles (`<prefijo>/<categoría>/<recurso>`) bajo `MQTT_BASE_TOPIC` (`bunker/g5`):
+
+```text
+bunker/g5/
+├── telemetria/   (Edge → Cloud)  ambiente | hidrico | acceso
+├── alerta/       (Edge → Cloud)  fuga | hidrico | escotilla | temperatura | humedad
+├── evento/       (Edge → Cloud)  hidrico | ventilacion | seguridad
+├── estado/       (Edge → Cloud)  actuadores
+└── control/      (Cloud → Edge)  valvula | ventilacion | seguridad
+```
+
+### Tráfico Permanente vs. Enlace Provisorio de Fase 2
+
+| Plano de comunicación | Etapa actual (Fase 2 — sin ESP32 Gateway físico) | Etapa objetivo (Fase 3 — con ESP32 Gateway + ESP-NOW) | ¿Desaparece el tópico? |
+| :--- | :--- | :--- | :---: |
+| **Frontera Edge ↔ Cloud** (`telemetria/`, `alerta/`, `evento/`, `estado/`, `control/`) | Coordinador Edge (Node-RED) ↔ Broker MQTT ↔ Cloud/Dashboard | **ESP32 Gateway** ↔ Broker MQTT ↔ Cloud/Dashboard | **No (permanente)** |
+| **Nodo de Campo → Coordinador** *(ej. `esp32_hidrico` publicando en `telemetria/hidrico`)* | El ESP32 físico publica directo al broker MQTT | El ESP32 físico deja de usar MQTT y envía tramas **ESP-NOW** al Gateway; el **Gateway** publica `telemetria/hidrico` | **Solo cambia el emisor** (pasa al Gateway) |
+| **Coordinador → Nodo de Campo** *(ej. `esp32_hidrico` suscrito a `estado/actuadores`)* | El ESP32 físico escucha `estado/actuadores` como canal provisorio de actuación | El ESP32 físico deja de suscribirse a MQTT y recibe `OPEN`/`CLOSE` por **ESP-NOW** desde el Gateway; `estado/actuadores` queda solo para Cloud/Dashboard | **Desaparece esa suscripción en el nodo** |
+
+> [!NOTE]
+> El contrato MQTT de la frontera **Gateway ↔ Cloud** es **inmutable** entre fases: al introducir el ESP32 Gateway en Fase 3, Node-RED Cloud y el Dashboard 2.0 no requieren ningún cambio de tópicos.

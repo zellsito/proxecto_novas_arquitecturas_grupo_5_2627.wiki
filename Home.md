@@ -40,6 +40,9 @@ El propósito de BunkerOS es demostrar la evolución arquitectónica de un siste
 * ⚙️ **[Implementación en Node-RED](Nodered)**: Explicación detallada de los 4 flujos de trabajo, comunicación WebSocket, ingesta meteorológica, simulación Edge y reglas de interbloqueo.
 * 🚀 **[Guía de Ejecución y Codespaces](Guia-de-Ejecucion)**: Instrucciones paso a paso para desplegar Node-RED y Dashboard 2.0.
 
+### 🔌 Nodos
+* 💧 **[ESP32 Hídrico](ESP32-Hidrico)**: Especificación, estructura modular del firmware, tópicos MQTT y simulación del nodo de gestión hídrica (`esp32-water-01`).
+
 ---
 
 ## Práctica 1 · Integración con OpenWeatherMap

@@ -65,11 +65,12 @@ BunkerOS implementa un modelo jerárquico **Edge-to-Cloud** que equilibra la cap
                                 🛡️ CAPA EDGE: NODOS SUBTERRÁNEOS P2P
 ========================================================================================================
       ┌─────────────────────────────────┐             ┌─────────────────────────────────┐
-      │     ESP32 #1: Soporte Vital     │             │    ESP32 #2: Gestión Hídrica    │
+      │ ESP32 #1: Soporte Vital y Acceso│             │    ESP32 #2: Gestión Hídrica    │
       │  • DHT22 (Temp / Humedad)       │◄───ESP-NOW──►  • Sensor nivel de agua         │
       │  • MQ-2 (Gases tóxicos/humo)    │             │  • Sensor gotas (filtración)    │
-      │  • Relé Ventilador extracción   │             │  • Servomotor / Válvula de corte│
-      └─────────────────────────────────┘             └─────────────────────────────────┘
+      │  • Reed switch (escotilla)      │             │  • Servomotor / Válvula de corte│
+      │  • Relé Ventilador extracción   │             └─────────────────────────────────┘
+      └─────────────────────────────────┘
 ```
 
 ---
@@ -87,13 +88,13 @@ BunkerOS implementa un modelo jerárquico **Edge-to-Cloud** que equilibra la cap
   * Aloja un **Servidor Web HTTP local** para acceso de emergencia directo desde cualquier teléfono o PC conectada al router local, garantizando control incluso si la conexión a internet de la nube se interrumpe.
 
 ### C. Capa Edge (Nodos Subterráneos de Misión Crítica)
-* **Nodo 1 - Soporte Vital y Ambiente:**
+* **Nodo 1 - Soporte Vital, Ambiente y Acceso:**
   * Monitorea temperatura, humedad relativa y presencia de gases/humo.
+  * Supervisa el estado de la escotilla de acceso mediante sensor magnético (Reed switch).
   * Controla el extractor/ventilador de aire.
-* **Nodo 2 - Gestión Hídrica y Accesos:**
+* **Nodo 2 - Gestión Hídrica:**
   * Detecta fugas o filtraciones en el suelo mediante sensor de contacto resistivo.
   * Monitorea el nivel de reserva de agua potable en el tanque.
-  * Supervisa el estado de la escotilla de acceso mediante sensor magnético (Reed switch).
   * Controla la electroválvula/servomotor de corte de agua.
 
 ---

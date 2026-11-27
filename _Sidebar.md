@@ -10,6 +10,10 @@
 * 🚀 **[Guía de Ejecución y Codespaces](Guia-de-Ejecucion)**
 
 ---
+### 🔌 Nodos
+* 💧 **[ESP32 Hídrico](ESP32-Hidrico)**
+
+---
 ### 👤 Aportes Individuales
 * 💼 **[Luciano Salgado (Architect)](Aportes-Luciano-Salgado)**
 * 💻 **[Daniel Pérez (DevOps & Edge)](Aportes-Daniel-Perez)**

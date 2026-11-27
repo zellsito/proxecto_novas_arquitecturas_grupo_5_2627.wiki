@@ -96,7 +96,7 @@ El nodo **`Coordinador Edge (FSM & Interbloqueo)`** es el corazón de la resilie
    * Si hay detección de fuga de agua activa (`leak_detected === true`), el coordinador **fuerza el cierre inmediato de la válvula** (`valve_state = "CLOSED"`).
    * Si un operador desde el dashboard o desde la nube intenta mandar un comando de apertura (`OPEN`), el coordinador **rechaza la orden** emitiendo el evento `REJECTED_INTERLOCK` con severidad `CRITICAL`. La seguridad física del refugio se antepone a cualquier orden humana remota.
 2. **Regla de Ventilación Térmica:**
-   * Si la temperatura interior supera los 30 °C, el extractor se enciende automáticamente por seguridad (`SAFETY_OVERTEMP`).
+   * Si la temperatura interior supera los 25 °C, el extractor se enciende automáticamente por seguridad (`SAFETY_OVERTEMP`).
    * Si alguien intenta apagarlo manualmente mientras la temperatura siga alta, el comando se rechaza con `REJECTED_SAFETY_OVERRIDE`.
 3. **Confirmación de Estado Real:**
    * El coordinador es el único que publica el estado oficial de los actuadores hacia `bunker/g5/estado/actuadores`. El frontend nunca asume un cambio hasta que este mensaje llega de vuelta por MQTT.
