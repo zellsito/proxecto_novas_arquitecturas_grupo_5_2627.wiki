@@ -67,4 +67,29 @@ A continuación se detalla el desglose de tareas técnicas desarrolladas con evi
 
 ---
 
+## 🔌 5. Aportes para la Práctica 2 (Integración de Nodos IoT y Hardware Real)
+
+* **Coordinación y Arquitectura de Transición:** Dirección técnica de la evolución hacia nodos físicos, manteniendo intacto el contrato MQTT de la frontera Edge–Cloud para que el enlace directo de Fase 2 migre sin fricción a ESP-NOW + ESP32 Gateway en Fase 3.
+* **Desacoplamiento de Simuladores en Node-RED:** Separación de los bloques simuladores del flujo Edge respecto del Coordinador y del backend Cloud, permitiendo sustituir sensores virtuales por dispositivos ESP32 reales sin modificar reglas de interbloqueo ni el Dashboard.
+* **Programación y Conexión del Nodo ESP32 con Hardware Real:** Montaje e implementación del firmware modular del nodo hídrico (`esp32-water-01`) sobre **DFRobot FireBeetle 2 ESP32-S3** (`lucianosalgado/esp32_hidrico/`), estructurado en módulos independientes para sensores, actuador de válvula, Wi-Fi, NTP y consola de pruebas por Monitor Serie.
+* **Comunicación MQTT Embebida:** Desarrollo del transporte MQTT no bloqueante (`PubSubClient` + `ArduinoJson`) con gestión segura de credenciales (`secrets.h`), publicación de telemetría en `bunker/g5/telemetria/hidrico` y ejecución del estado autorizado desde `bunker/g5/estado/actuadores`.
+* **Evaluaciones, Control de Calidad y Testeos:** Pruebas de integración extremo a extremo (ESP32 ↔ Broker Mosquitto ↔ Node-RED ↔ Dashboard 2.0), validación de interbloqueos ante fugas, control de reconexión y automatización del ciclo de compilación/flasheo (`build.sh`, `flash.sh`, `monitor.sh`).
+* **Aportes a la Documentación:** Redacción de la guía técnica del nodo en 💧 **[ESP32 Hídrico](ESP32-Hidrico)**, actualización de [Protocolos y Tópicos MQTT](Protocolos-y-Topicos-MQTT) con la matriz de transición Fase 2 → Fase 3 y reorganización de la Wiki por prácticas.
+
+---
+
+## 💻 6. Scripts de Automatización para ESP32 / Arduino en WSL
+
+Desarrollo de un conjunto de scripts Bash en [`lucianosalgado/scripts/`](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/tree/main/lucianosalgado/scripts) orientados a agilizar el flujo completo de trabajo con placas ESP32 y Arduino desde **WSL (Windows Subsystem for Linux)** mediante `usbipd-win` y `arduino-cli`:
+
+| Script | Función principal |
+| :--- | :--- |
+| **`mount.sh`** | Monta y desmonta placas USB en WSL vía `usbipd-win` con detección automática de dispositivos (Espressif/ESP32, Arduino, CH340, CP210x, FTDI), gestión de `bind` y reconexión automática (`--auto-attach`) ante reinicios de la placa. |
+| **`build.sh`** | Compila sketches `.ino` con `arduino-cli`, resolviendo automáticamente el `FQBN` desde `sketch.yaml` o mediante alias cortos (`esp32`, `esp32s3`, `uno`, etc.). |
+| **`flash.sh`** | Compila y flashea directamente sobre el puerto serie detectado (`/dev/ttyACM*` o `/dev/ttyUSB*`), con opción `-m` para encadenar la apertura del monitor serie. |
+| **`monitor.sh`** | Abre el Monitor Serie en terminal (`115200` baudios por defecto) autodetectando el puerto activo. |
+| **`_common.sh`** | Funciones compartidas de resolución de sketches, autodetección de puertos/placas y verificación de permisos del grupo `dialout`. |
+
+---
+
 [⬅️ Volver a la portada de la Wiki](Home)

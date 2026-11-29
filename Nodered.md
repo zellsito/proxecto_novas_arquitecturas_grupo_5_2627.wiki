@@ -4,6 +4,23 @@ En esta sección se detalla el funcionamiento interno de **BunkerOS** dentro del
 
 ---
 
+## Práctica 1 · Integración con OpenWeatherMap
+Node-RED, desplegado en GitHub Codespaces, consulta periódicamente la información meteorológica de Vigo y muestra el resultado en la tarjeta «Clima exterior» del dashboard de BunkerOS. El módulo meteorológico refleja las condiciones exteriores obtenidas desde OpenWeatherMap, mientras que las lecturas interiores mostradas en la interfaz proceden de la simulación local del sistema.
+
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/7626d744-8ec1-4cf7-b9bb-e961f2ae40fe">
+    <img src="https://github.com/user-attachments/assets/7626d744-8ec1-4cf7-b9bb-e961f2ae40fe"
+         alt="Dashboard BunkerOS - Vista general en operación normal"
+         width="900" />
+  </a>
+</p>
+
+<p align="center">
+  <em>Figura. Vista general del Dashboard integrado de BunkerOS en operación normal. Se muestran el estado del refugio, la información meteorológica de Vigo, los sensores ambientales y los controles de actuadores.</em>
+</p>
+
+---
+
 ## 1. Visión General de la Comunicación en Node-RED
 
 El sistema se organiza en cuatro pestañas de flujos que operan de forma asíncrona, desacoplada y orientada a eventos:

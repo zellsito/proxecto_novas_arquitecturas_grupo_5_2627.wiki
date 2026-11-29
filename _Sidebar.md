@@ -6,15 +6,15 @@
 * **[4. Modo Offline y Acceso Local](Modo-Offline-Acceso-Local)**
 * **[5. Evolución por Fases](Evolucion-por-Fases)**
 * **[6. Defensa y Resiliencia](Defensa-y-Resiliencia)**
-* ⚙️ **[Implementación en Node-RED](Nodered)**
+
+---
+### ☁️ Práctica 1
 * 🚀 **[Guía de Ejecución y Codespaces](Guia-de-Ejecucion)**
+* ⚙️ **[Implementación en Node-RED](Nodered)**
 
 ---
-###  Páginas
-* 🔧 **[Práctica 2 — Integración Nodos IoT](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/wiki/Practica%E2%80%902%E2%80%90Integracion%E2%80%90Nodos%E2%80%90IoT)**
-
----
-### 🔌 Nodos
+### 🔧 Práctica 2
+* 🔧 **[Integración Nodos IoT](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/wiki/Practica%E2%80%902%E2%80%90Integracion%E2%80%90Nodos%E2%80%90IoT)**
 * 💧 **[ESP32 Hídrico](ESP32-Hidrico)**
 
 ---

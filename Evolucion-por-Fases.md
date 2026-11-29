@@ -4,6 +4,15 @@ Para dar cumplimiento a los requisitos académicos de la materia **Novas Arquite
 
 ---
 
+## 🎯 Objetivo del Proyecto
+
+El propósito de BunkerOS es demostrar la evolución arquitectónica de un sistema IoT de misión crítica, transitando por tres paradigmas clave:
+1. **Fase 1 (Cloud Computing):** Centralización de lógica, integración con API meteorológica externa (**OpenWeatherMap**) y visualización en la nube mediante **Node-RED en Nube**.
+2. **Fase 2 (Edge Computing):** Despliegue de inteligencia local en microcontroladores ESP32 con actuación de latencia cero (< 5 ms) e interfaz web local de emergencia.
+3. **Fase 3 (P2P Descentralizado):** Red de sensores y actuadores por radiofrecuencia (ESP-NOW) inmune a caídas de routers y fallos de infraestructura.
+
+---
+
 ## Comparativa de las 3 Fases
 
 ```text

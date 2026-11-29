@@ -21,16 +21,16 @@ Se presentan los diseños electrónicos de un nodo del proyecto, incluyendo las 
 
 **📸 Vista Breadboard**
 
-![Montaje Breadboard del nodo hídrico](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Breadboard.png)
+![Montaje Breadboard del nodo hídrico](img/Breadboard.png)
 
 
 **📸 Vista Schematic**
 
-![Esquema eléctrico del nodo hídrico](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Schematic.png)
+![Esquema eléctrico del nodo hídrico](img/Schematic.png)
 
 **📸 Vista PCB**
 
-![Diseño PCB del nodo hídrico](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/PCB.png)
+![Diseño PCB del nodo hídrico](img/PCB.png)
 
 
 
