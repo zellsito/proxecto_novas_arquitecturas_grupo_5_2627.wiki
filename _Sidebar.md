@@ -10,6 +10,7 @@
 ---
 ### 🚀 Puesta en Marcha
 * 🚀 **[Guía de Ejecución y Codespaces](Guia-de-Ejecucion)**
+* 💧 **[ESP32 Hídrico](ESP32-Hidrico)**
 
 ---
 ### ☁️ Práctica 1
@@ -18,7 +19,6 @@
 ---
 ### 🔧 Práctica 2
 * 🔧 **[Integración Nodos IoT](Integracion-Nodos-IoT)**
-* 💧 **[ESP32 Hídrico](ESP32-Hidrico)**
 
 ---
 ### 👤 Aportes Individuales
