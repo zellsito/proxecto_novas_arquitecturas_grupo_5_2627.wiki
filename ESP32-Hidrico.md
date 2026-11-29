@@ -18,7 +18,7 @@ Documentación técnica y especificación del firmware para el **ESP32 #2 (Gesti
 | **LED integrado** *(prueba de lógica)* | Digital `OUTPUT` (`GPIO 21`) | `fan_state` (`"ON"` / `"OFF"`) | Refleja físicamente el estado del extractor autorizado por el Coordinador en `<base>/estado/actuadores`. |
 | **Válvula lógica / módulo actuador** | Software (`valve_actuator.cpp`) | `valve_state` (`"OPEN"` / `"CLOSED"`) | Obedece el estado autorizado por el Coordinador en `<base>/estado/actuadores` y reporta confirmación en telemetría. |
 
-> **Nota de arquitectura (acoplamiento temporal en Fase 2):** en la arquitectura objetivo de BunkerOS, la telemetría ambiental/acceso corresponde al Nodo 1 (`esp32-env-01`) y la gestión hídrica al Nodo 2 (`esp32-water-01`). Al disponer de una única placa física en esta práctica, el firmware integra temporalmente ambos subsistemas publicando en tópicos MQTT separados para desacoplarlos sin cambios de backend al sumar hardware.
+> **Nota de arquitectura (adaptación temporal en Fase 2):** en la arquitectura objetivo de BunkerOS, la telemetría ambiental/acceso corresponde al Nodo 1 (`esp32-env-01`) y la gestión hídrica al Nodo 2 (`esp32-water-01`). Dado que aún no se ha recibido desde el laboratorio el hardware solicitado para el proyecto, estas modificaciones temporales se realizaron con la placa y los sensores que ya teníamos disponibles los alumnos (del bimestre anterior), integrando ambos subsistemas en un único nodo pero manteniendo tópicos MQTT separados para desacoplarlos sin cambios de backend cuando se disponga del hardware definitivo.
 
 ---
 
@@ -40,15 +40,38 @@ Este ESP32 actúa únicamente como **nodo de campo (sensores + actuación físic
 
 ### A. Telemetría saliente (Nodo → Coordinador/Broker, provisorio por MQTT)
 
-- **Tópico:** `bunker/g5/telemetria/hidrico` (`QoS 0`, `retain: false`, cada 10 s o ante cambio)
+- **Tópico hídrico:** `bunker/g5/telemetria/hidrico` (`QoS 0`, `retain: false`, cada 10 s o ante cambio)
 ```json
 {
   "device_id": "esp32-water-01",
-  "tank_level_pct": 76.4,
+  "tank_level_pct": 9.1,
   "leak_detected": false,
   "valve_state": "OPEN",
-  "simulated": true,
-  "timestamp": "2026-11-26T16:30:00Z"
+  "simulated": false,
+  "timestamp": "2026-11-29T18:53:35Z"
+}
+```
+
+- **Tópico ambiental:** `bunker/g5/telemetria/ambiente` (`QoS 0`, `retain: false`, cada 10 s — lectura real del **SCD30**)
+```json
+{
+  "device_id": "esp32-water-01",
+  "temperature_c": 20.8,
+  "humidity_pct": 69.9,
+  "gas_ppm": 1505,
+  "fan_state": "OFF",
+  "simulated": false,
+  "timestamp": "2026-11-29T18:53:35Z"
+}
+```
+
+- **Tópico acceso:** `bunker/g5/telemetria/acceso` (`QoS 0`, `retain: true`, al arrancar y ante cambio del botón `GPIO 47`)
+```json
+{
+  "device_id": "esp32-water-01",
+  "hatch_state": "closed",
+  "simulated": false,
+  "timestamp": "2026-11-29T18:53:35Z"
 }
 ```
 
@@ -57,14 +80,18 @@ Este ESP32 actúa únicamente como **nodo de campo (sensores + actuación físic
 - **Tópico:** `bunker/g5/estado/actuadores` (`QoS 1`, `retain: true`)
 ```json
 {
-  "valve_state": "CLOSED",
+  "fan_state": "ON",
+  "valve_state": "OPEN",
+  "fan_mode": "AUTO",
   "valve_mode": "AUTO",
-  "valve_error": "interlock_active",
-  "command_result": "REJECTED_INTERLOCK",
-  "timestamp": "2026-11-26T16:31:05Z"
+  "fan_error": null,
+  "valve_error": null,
+  "command_result": null,
+  "modo_proteccion": "ARM",
+  "timestamp": "2026-11-29T19:57:11Z"
 }
 ```
-El nodo lee únicamente `valve_state` (`"OPEN"` / `"CLOSED"`) y actúa si difiere de su estado actual. En Fase 3 esta orden llegará por radio ESP-NOW desde el Gateway y `estado/actuadores` quedará solo para reportar a Cloud/Dashboard.
+El nodo lee **`fan_state`** (`"ON"` / `"OFF"` → acciona el LED integrado en `GPIO 21`) y **`valve_state`** (`"OPEN"` / `"CLOSED"` → actualiza `valve_actuator`) y actúa si difiere de su estado actual. En Fase 3 estas órdenes llegarán por radio ESP-NOW desde el Gateway y `estado/actuadores` quedará solo para reportar a Cloud/Dashboard.
 
 ---
 
@@ -107,14 +134,15 @@ En C++/Arduino las credenciales no se leen de un `.env` en tiempo de ejecución;
 
 ---
 
-## 6. Simulación de Datos Fake y Comandos por Monitor Serie
+## 6. Modo Hardware Real, Simulación Opcional y Comandos por Monitor Serie
 
-- **Simulación automática:** cada 10 s actualiza el nivel del tanque (sube si la válvula está abierta y baja si está cerrada) y publica telemetría en `bunker/g5/telemetria/hidrico`.
+- **Operación por defecto (hardware real):** al arrancar, el firmware lee los sensores físicos reales (**SCD30** por I²C y **SEN0193** por ADC) y publica cada 10 s con `"simulated": false`.
+- **Simulación opcional:** desde el Monitor Serie se puede activar el modo simulado (`sim on`) para forzar escenarios de prueba sin hardware conectado.
 - **Comandos interactivos por Monitor Serie (`115200` baudios):**
-  - `status` — muestra estado Wi-Fi, MQTT, tanque, fuga y válvula
+  - `status` — muestra estado Wi-Fi, MQTT, sensores (SCD30, SEN0193), escotilla, fuga, ventilador y válvula
   - `fuga` / `secar` — simula agua en suelo (`true`) o suelo seco (`false`) y publica al instante
-  - `nivel <0-100>` — fija manualmente el porcentaje fake del tanque (ej. `nivel 45`)
-  - `sim on` / `sim off` — activa o pausa la variación automática del tanque
+  - `nivel <0-100>` — fija manualmente el porcentaje del tanque para pruebas (ej. `nivel 45`)
+  - `sim on` / `sim off` — alterna entre variación simulada y lectura de hardware real
   - `pub` — fuerza publicación inmediata de telemetría
   - `help` — lista los comandos disponibles
 

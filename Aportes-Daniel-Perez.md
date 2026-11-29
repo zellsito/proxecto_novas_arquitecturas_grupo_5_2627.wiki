@@ -56,7 +56,7 @@ A continuación se detalla el desglose de tareas técnicas desarrolladas con evi
 
 * **Flujos de Simulación y Telemetría:** 
   * 📄 **[danielperez/Cloud_NodeRed_MQTT.json](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Cloud_NodeRed_MQTT.json)**: Flujo con nodos de simulación, inyección y conexión MQTT.
-  * 📄 **[danielperez/flows (2).json](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/flows%20(2).json)**: Exportación integral de la lógica desarrollada.
+  * 📄 **[danielperez/flows (2).json](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/flows%20%282%29.json)**: Exportación integral de la lógica desarrollada.
   * 📄 **[danielperez/README.md](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/README.md)**: Documentación de la capa de sensores virtuales.
 
 ---

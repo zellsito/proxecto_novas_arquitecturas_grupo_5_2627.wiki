@@ -5,7 +5,7 @@
 Diseñar, construir e integrar el nodo IoT físico de **BunkerOS** con la arquitectura Cloud desarrollada en la Práctica 1, sustituyendo por completo la capa de simulación de Node-RED por **datos y actuación 100% reales** sobre hardware ESP32-S3 y comunicación bidireccional mediante MQTT.
 
 > [!NOTE]
-> **Alcance del hardware en esta entrega (1 nodo físico integrado):** en la arquitectura objetivo de BunkerOS se contemplaban dos nodos subterráneos independientes (uno ambiental y otro hídrico). Para esta práctica, y en función del material y los sensores disponibles en el laboratorio, se consolidó **un único nodo físico integrado** sobre **DFRobot FireBeetle 2 ESP32-S3** que unifica las mediciones ambientales (SCD30), la medición hídrica capacitiva (SEN0193) y el control físico de acceso/actuación, respetando el contrato MQTT del proyecto y operando sin ningún simulador activo en Node-RED.
+> **Alcance del hardware en esta entrega (1 nodo físico integrado):** en la arquitectura objetivo de BunkerOS se contemplaban dos nodos subterráneos independientes (uno ambiental y otro hídrico). Dado que aún no se ha recibido desde el laboratorio el hardware solicitado para el proyecto, estas adaptaciones temporales se realizaron utilizando la placa y los sensores propios que ya teníamos disponibles los alumnos (reutilizados del bimestre anterior), consolidando **un único nodo físico integrado** sobre **DFRobot FireBeetle 2 ESP32-S3** que unifica las mediciones ambientales (SCD30), la medición hídrica capacitiva (SEN0193) y el control físico de acceso/actuación, respetando el contrato MQTT del proyecto y operando sin ningún simulador activo en Node-RED.
 
 ---
 
@@ -40,7 +40,7 @@ A continuación se documenta el diseño electrónico completo del nodo físico i
 ---
 ## 🔌 2. Construcción del nodo IoT con hardware real
 
-El nodo diseñado en el apartado anterior se construyó físicamente sobre protoboard utilizando una placa **DFRobot FireBeetle 2 ESP32-S3** conectada a los sensores reales disponibles en el laboratorio.
+El nodo diseñado en el apartado anterior se construyó físicamente sobre protoboard utilizando la placa **DFRobot FireBeetle 2 ESP32-S3** y los sensores reales que ya teníamos disponibles los alumnos (del bimestre anterior), a la espera de recibir el hardware solicitado al laboratorio.
 
 ### Cableado y asignación de pines
 
@@ -61,7 +61,7 @@ El nodo diseñado en el apartado anterior se construyó físicamente sobre proto
 ### Verificaciones funcionales en hardware real
 
 1. **Detección de escotilla y alarma:** con el sistema de seguridad armado, se mantuvo pulsado el botón integrado (`GPIO 47`) y se confirmó la detección inmediata de apertura y la emisión de la alerta en Node-RED.
-2. **Umbral térmico y activación del extractor:** se configuró el umbral de disparo térmico en `25 °C` para facilitar la validación controlada en laboratorio; al aplicar un estímulo de calor y humedad sobre el sensor **SCD30** y superar el umbral, el sistema activó automáticamente el extractor, reflejándose físicamente en el encendido del LED integrado (`GPIO 21`).
+2. **Umbral térmico y activación del extractor:** se configuró el umbral de disparo térmico en `25 °C` para facilitar la validación controlada en banco de pruebas; al aplicar un estímulo de calor y humedad sobre el sensor **SCD30** y superar el umbral, el sistema activó automáticamente el extractor, reflejándose físicamente en el encendido del LED integrado (`GPIO 21`).
 3. **Medición hídrica sumergible:** se validó la variación de la lectura analógica del **SEN0193** al pasar de estado seco a inmersión en agua.
 
 ### 📸 Vista del montaje físico construido
@@ -88,7 +88,9 @@ Para garantizar que toda la telemetría procesada procede del hardware real, **s
 | `<base>/telemetria/acceso` | Botón integrado de prueba (`GPIO 47`) | `hatch_state` (`open` / `closed`), `simulated: false` |
 
 > [!NOTE]
-> **Acoplamiento temporal de eventos en un único nodo:** en las capturas se observa que tanto `telemetria/hidrico` como `telemetria/ambiente` llegan con `device_id: "esp32-water-01"`. Al disponer de una sola placa física para esta prueba, se acoplaron ambos sensores en el mismo microcontrolador manteniendo tópicos MQTT separados; cuando se incorpore hardware adicional, bastará con trasladar la lectura ambiental a su nodo dedicado sin modificar el backend ni el Dashboard.
+> **Acoplamiento temporal y prefijo MQTT de pruebas:**
+> * En las capturas se observa que tanto `telemetria/hidrico` como `telemetria/ambiente` llegan con `device_id: "esp32-water-01"`. Al trabajar temporalmente con la única placa física disponible de los alumnos mientras se aguarda el hardware solicitado al laboratorio, se acoplaron ambos sensores manteniendo tópicos MQTT separados; al incorporar más placas, la telemetría ambiental se desacoplará en su nodo dedicado sin modificar el backend ni el Dashboard.
+> * Asimismo, en las pruebas con el broker público `test.mosquitto.org` se configuró el prefijo aislado `MQTT_BASE_TOPIC=bunker/g5/zellsito` (mediante `secrets.h` y `settings.js`) para evitar interferencias con otros clientes del grupo.
 
 ### 📸 Evidencia 1: Monitor Serie del ESP32 transmitiendo telemetría real
 
