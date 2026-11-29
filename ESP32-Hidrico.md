@@ -8,25 +8,27 @@ Documentación técnica y especificación del firmware para el **ESP32 #2 (Gesti
 
 ---
 
-## 1. Sensores y Actuador del Nodo
+## 1. Sensores y Actuadores del Nodo (Hardware Real — Fase 2)
 
-| Componente físico | Qué mide / controla | Campo / Tipo de dato | Rango / Valores | Rol en el sistema |
-| :--- | :--- | :--- | :--- | :--- |
-| **Sensor de nivel de agua** *(HC-SR04 / flotador)* | Reserva de agua potable en el tanque | `tank_level_pct` (`float`) | `0.0` – `100.0` (%) | El Coordinador dispara `LOW_WATER_LEVEL` si `< 60%`, cierra al `100%` y reabre `< 80%` en `AUTO`. |
-| **Sensor de gotas / filtración en suelo** *(contacto resistivo)* | Presencia de fuga o agua en el piso | `leak_detected` (`bool`) | `true` / `false` | Al pasar a `true`, el Coordinador ejecuta el interbloqueo (`WATER_LEAK_TRIGGERED` + cierre de válvula). |
-| **Servomotor / Electroválvula** *(SG90 / actuador)* | Corte de suministro de agua | `valve_state` (`string`) | `"OPEN"` / `"CLOSED"` | Obedece el estado autorizado por el Coordinador en `bunker/g5/estado/actuadores` y reporta su estado real en telemetría. |
+| Componente físico | Interfaz / Pinout | Campos MQTT / Tipo | Rol en el sistema |
+| :--- | :--- | :--- | :--- |
+| **Sensirion SCD30** *(CO₂, temperatura y humedad)* | Bus I²C (`SDA = GPIO 1`, `SCL = GPIO 2`, `0x61`, 50 kHz) | `temperature_c`, `humidity_pct`, `gas_ppm` (`float`) | Telemetría ambiental real en `<base>/telemetria/ambiente`. Dispara activación automática del extractor si supera el umbral térmico (`25 °C` en pruebas). |
+| **DFRobot SEN0193** *(sensor capacitivo sumergible)* | ADC1 (`GPIO 8`, 12 bits) | `tank_level_pct` (`float`, `0.0`–`100.0` %) | Reserva hídrica en `<base>/telemetria/hidrico` (calibrado: aire `3200` → `0 %`, agua `1400` → `100 %`). El Coordinador dispara `LOW_WATER_LEVEL` si `< 60 %`. |
+| **Botón integrado** *(prueba de lógica)* | Digital `INPUT_PULLUP` (`GPIO 47`, debounce 50 ms) | `hatch_state` (`"open"` / `"closed"`) | Publica cambios en `<base>/telemetria/acceso` para validar la alarma de escotilla en hardware real. |
+| **LED integrado** *(prueba de lógica)* | Digital `OUTPUT` (`GPIO 21`) | `fan_state` (`"ON"` / `"OFF"`) | Refleja físicamente el estado del extractor autorizado por el Coordinador en `<base>/estado/actuadores`. |
+| **Válvula lógica / módulo actuador** | Software (`valve_actuator.cpp`) | `valve_state` (`"OPEN"` / `"CLOSED"`) | Obedece el estado autorizado por el Coordinador en `<base>/estado/actuadores` y reporta confirmación en telemetría. |
 
-> **Nota:** la escotilla de acceso (Reed Switch, `bunker/g5/telemetria/acceso`) pertenece al **Nodo 1 (Soporte Vital, Ambiente y Acceso, `esp32-env-01`)**, tanto en la arquitectura como en `flows.json`. Este nodo es estrictamente hídrico.
+> **Nota de arquitectura (acoplamiento temporal en Fase 2):** en la arquitectura objetivo de BunkerOS, la telemetría ambiental/acceso corresponde al Nodo 1 (`esp32-env-01`) y la gestión hídrica al Nodo 2 (`esp32-water-01`). Al disponer de una única placa física en esta práctica, el firmware integra temporalmente ambos subsistemas publicando en tópicos MQTT separados para desacoplarlos sin cambios de backend al sumar hardware.
 
 ---
 
 ## 2. Responsabilidad de este Nodo (Sin Lógica de Negocio)
 
-Este ESP32 actúa únicamente como **nodo de campo (sensores + actuador)**:
+Este ESP32 actúa únicamente como **nodo de campo (sensores + actuación física)**:
 
-1. **Publica telemetría** de sus sensores simulados (`tank_level_pct`, `leak_detected`) y el estado actual de la válvula (`valve_state`) en `bunker/g5/telemetria/hidrico`.
-2. **Ejecuta acciones** escuchando el estado autorizado por el Coordinador en `bunker/g5/estado/actuadores` (`valve_state`: `"OPEN"` / `"CLOSED"`, con `retain: true`) y re-publica la telemetría solo cuando el estado físico cambia.
-3. **Toda la lógica de decisión** (órdenes crudas de `bunker/g5/control/valvula`, alertas de fuga, reserva baja, interbloqueo `REJECTED_INTERLOCK` e histéresis) vive en el **Nodo Gateway / Coordinador Edge**, no en este sketch.
+1. **Publica telemetría real (`simulated: false`)** en `<base>/telemetria/hidrico`, `<base>/telemetria/ambiente` y `<base>/telemetria/acceso`.
+2. **Ejecuta acciones** escuchando el estado autorizado por el Coordinador en `<base>/estado/actuadores` (`fan_state`: `"ON"` / `"OFF"` sobre `GPIO 21` y `valve_state`: `"OPEN"` / `"CLOSED"`, con `retain: true`).
+3. **Toda la lógica de decisión** (órdenes crudas de `<base>/control/...`, alertas, umbral térmico, interbloqueo `REJECTED_INTERLOCK` e histéresis) vive en el **Coordinador Edge** (alojado en Node-RED durante Fase 2 y en el ESP32 Gateway en Fase 3).
 
 ---
 
@@ -76,7 +78,8 @@ Ubicación en el repositorio: `lucianosalgado/esp32_hidrico/`
 | `config.h` | Constantes de tiempos, buffer MQTT y construcción de tópicos |
 | `secrets.h` / `secrets.h.example` | Credenciales locales Wi-Fi y broker MQTT (`secrets.h` ignorado por Git) |
 | `node_state.h` | Estructura de estado compartido (`WaterNodeState`) |
-| `sensors_sim.h/.cpp` | Simulación de sensores (tanque y fuga); reemplazable por hardware real |
+| `sensors_hw.h/.cpp` | Lectura de hardware real: SCD30 (I²C), SEN0193 (ADC), botón escotilla (`GPIO 47`) y LED extractor (`GPIO 21`) |
+| `sensors_sim.h/.cpp` | Simulación opcional de sensores (tanque y fuga) para pruebas sin hardware |
 | `valve_actuator.h/.cpp` | Actuación de la válvula; reemplazable por servo/electroválvula real |
 | `wifi_manager.h/.cpp` | Conexión Wi-Fi STA y reconexión no bloqueante |
 | `time_sync.h/.cpp` | Sincronización NTP y timestamps ISO-8601 UTC |

@@ -30,10 +30,12 @@ Bienvenido a la documentación oficial y base de conocimiento de **BunkerOS**, u
 * 🚀 **[5. Evolución por Fases](Evolucion-por-Fases)**: Cronograma y detalles técnicos de transición entre las 3 etapas académicas.
 * 🛡️ **[6. Defensa y Resiliencia](Defensa-y-Resiliencia)**: Justificación técnica frente a fallos catastróficos y preguntas clave para la defensa.
 
-### ☁️ Práctica 1
+### 🚀 Puesta en Marcha
 * 🚀 **[Guía de Ejecución y Codespaces](Guia-de-Ejecucion)**: Instrucciones paso a paso para desplegar Node-RED y Dashboard 2.0.
+
+### ☁️ Práctica 1
 * ⚙️ **[Implementación en Node-RED](Nodered)**: Explicación detallada de los 4 flujos de trabajo, comunicación WebSocket, ingesta meteorológica, simulación Edge y reglas de interbloqueo.
 
 ### 🔧 Práctica 2
-* 🔧 **[Integración Nodos IoT](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/wiki/Practica%E2%80%902%E2%80%90Integracion%E2%80%90Nodos%E2%80%90IoT)**: Diseño en Fritzing, montaje físico, comunicación MQTT y control remoto de actuadores.
+* 🔧 **[Integración Nodos IoT](Integracion-Nodos-IoT)**: Diseño en Fritzing, montaje físico, comunicación MQTT y control remoto de actuadores.
 * 💧 **[ESP32 Hídrico](ESP32-Hidrico)**: Especificación, estructura modular del firmware, tópicos MQTT y simulación del nodo de gestión hídrica (`esp32-water-01`).

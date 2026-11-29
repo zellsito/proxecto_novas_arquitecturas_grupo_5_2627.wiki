@@ -8,13 +8,16 @@
 * **[6. Defensa y Resiliencia](Defensa-y-Resiliencia)**
 
 ---
-### ☁️ Práctica 1
+### 🚀 Puesta en Marcha
 * 🚀 **[Guía de Ejecución y Codespaces](Guia-de-Ejecucion)**
+
+---
+### ☁️ Práctica 1
 * ⚙️ **[Implementación en Node-RED](Nodered)**
 
 ---
 ### 🔧 Práctica 2
-* 🔧 **[Integración Nodos IoT](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/wiki/Practica%E2%80%902%E2%80%90Integracion%E2%80%90Nodos%E2%80%90IoT)**
+* 🔧 **[Integración Nodos IoT](Integracion-Nodos-IoT)**
 * 💧 **[ESP32 Hídrico](ESP32-Hidrico)**
 
 ---
