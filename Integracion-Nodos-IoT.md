@@ -173,7 +173,7 @@ Dashboard 2.0 (Encender / Apagar / Automático)
 | 3. Comunicación MQTT | OK |
 | 4. Control remoto de actuadores | OK |
 | 5. Fotografías y código | OK |
-| 6. Notificación al profesor | Pendiente |
+| 6. Notificación al profesor | OK |
 
 ---
 
