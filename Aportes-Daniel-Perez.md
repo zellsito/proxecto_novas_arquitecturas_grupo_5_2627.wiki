@@ -14,6 +14,9 @@ A continuación se detalla el desglose de tareas técnicas desarrolladas con evi
 
 ---
 
+
+# ☁️ PRÁCTICA 1 — SIMULACIÓN E INTEGRACIÓN CLOUD
+
 ## 🛠️ 1. Simulación de Sensores Virtuales ESP32 y Telemetría
 
 * **Desarrollo de Nodos de Generación de Telemetría:**
@@ -58,6 +61,58 @@ A continuación se detalla el desglose de tareas técnicas desarrolladas con evi
   * 📄 **[danielperez/Cloud_NodeRed_MQTT.json](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Cloud_NodeRed_MQTT.json)**: Flujo con nodos de simulación, inyección y conexión MQTT.
   * 📄 **[danielperez/flows (2).json](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/flows%20%282%29.json)**: Exportación integral de la lógica desarrollada.
   * 📄 **[danielperez/README.md](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/README.md)**: Documentación de la capa de sensores virtuales.
+
+---
+
+
+
+# 🔧 PRÁCTICA 2 — DISEÑO E INTEGRACIÓN DE NODOS IoT
+
+## 🛠️ 5. Diseño Electrónico del Nodo IoT mediante Fritzing
+
+- **Selección y representación de componentes:**
+  - Microcontrolador **FireBeetle ESP32-S3**.
+  - Sensor **SCD30**, para la medición de CO₂, temperatura y humedad mediante comunicación I²C.
+  - Sensor capacitivo de humedad **SEN0193**, conectado a una entrada analógica del ESP32-S3.
+
+- **Desarrollo del diseño en Fritzing:**
+  - Elaboración de la vista **Breadboard**, representando los componentes y sus conexiones.
+  - Elaboración del **esquemático eléctrico**, identificando las señales de alimentación, comunicación y adquisición de datos.
+  - Elaboración del diseño **PCB**, definiendo la distribución de los componentes y el trazado de las pistas eléctricas.
+
+- **Adaptación del diseño para sensores externos:**
+  - Incorporación de un conector de tres pines para el sensor capacitivo SEN0193.
+  - Ubicación del sensor fuera de la superficie física de la PCB, manteniendo su representación en la vista Breadboard.
+  - Organización de las conexiones para facilitar el montaje y la conexión de sensores.
+
+- **Diseño de alimentación y masa:**
+  - Configuración del enrutado de las señales sobre la capa superior de cobre.
+  - Incorporación de un plano de masa (*Ground Fill*) en la capa superior de la PCB.
+  - Revisión de las conexiones de alimentación y GND.
+
+---
+
+## 📐 6. Documentación del Diseño y Preparación para su Integración
+
+- Preparación de las tres vistas de Fritzing requeridas en la práctica: Breadboard, Schematic y PCB.
+- Documentación de los componentes seleccionados y sus interfaces de comunicación.
+- Organización del diseño como base para el posterior montaje del ESP32-S3 y su integración con Node-RED mediante MQTT.
+- Incorporación de los avances en la documentación colaborativa del proyecto.
+
+**Estado:** Diseño electrónico realizado en Fritzing. La validación física y la comunicación MQTT con el ESP32 real corresponden a las siguientes fases de implementación.
+
+---
+
+## 📚 7. Artefactos y Evidencias — Práctica 2
+
+- 📄 **Diseño Fritzing del nodo IoT:** archivo `.fzz` del circuito.
+- 📸 **Vista Breadboard:** representación gráfica de los componentes y sus conexiones.
+- 📸 **Vista Schematic:** esquema de conexiones eléctricas.
+- 📸 **Vista PCB:** distribución de componentes, pistas y plano de masa.
+
+**Documentación general:** [[Práctica 2 — Integración Nodos IoT](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/wiki)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/wiki)
+
+**Archivos del diseño:** disponibles en el repositorio del proyecto, según la organización de carpetas del equipo.
 
 ---
 
