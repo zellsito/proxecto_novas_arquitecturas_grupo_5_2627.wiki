@@ -1,10 +1,5 @@
 ☁️ Práctica 3 — Rediseño de la Arquitectura para Edge Computing
 
-> **Proyecto:** BunkerOS — Grupo 5  
-> **Asignatura:** Novas Arquitecturas e Paradigmas IoT  
-> **Curso:** 2026/2027  
-> **Tecnologías:** ESP32-S3, Wi-Fi, MQTT, Mosquitto, Node-RED, Docker Compose y WSL
-
 ---
 # 📋 Objetivo de la práctica
 
