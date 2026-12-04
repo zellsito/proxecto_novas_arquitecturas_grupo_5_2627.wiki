@@ -6,7 +6,15 @@
 > **Tecnologías:** ESP32-S3, Wi-Fi, MQTT, Mosquitto, Node-RED, Docker Compose y WSL
 
 ---
+📋 Objetivo de la práctica
 
+El objetivo de esta práctica es evolucionar la arquitectura Cloud de BunkerOS hacia el paradigma Edge Computing, desplegando un Cloudlet local encargado de gestionar la comunicación y el procesamiento de los datos enviados por los nodos IoT.
+
+Para ello se utiliza un ordenador con Windows y WSL, donde se ejecutan contenedores Docker con un broker MQTT privado (Mosquitto) y una instancia de Node-RED.
+
+De esta forma, el sistema puede recibir telemetría y ejecutar funciones de supervisión y control dentro de la red local, reduciendo su dependencia de los servicios Cloud utilizados anteriormente.
+
+---
 # 🖥️ 1. Despliegue del Cloudlet e integración de nodos IoT 
 
 
