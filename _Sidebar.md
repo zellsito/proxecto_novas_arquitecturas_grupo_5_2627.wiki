@@ -13,12 +13,16 @@
 * 💧 **[ESP32 Hídrico](ESP32-Hidrico)**
 
 ---
-### ☁️ Práctica 1
+### ⚙️ Práctica 1
 * ⚙️ **[Implementación en Node-RED](Nodered)**
 
 ---
 ### 🔧 Práctica 2
 * 🔧 **[Integración Nodos IoT](Integracion-Nodos-IoT)**
+
+---
+### ☁️ Práctica 3
+* ☁️ **[Cloudlet y Edge Computing](Practica-3-Cloudlet-Edge-Computing)**
 
 ---
 ### 👤 Aportes Individuales
