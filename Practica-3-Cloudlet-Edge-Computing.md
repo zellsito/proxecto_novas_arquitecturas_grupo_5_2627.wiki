@@ -1,0 +1,172 @@
+☁️ Práctica 3 — Rediseño de la Arquitectura para Edge Computing
+
+> **Proyecto:** BunkerOS — Grupo 5  
+> **Asignatura:** Novas Arquitecturas e Paradigmas IoT  
+> **Curso:** 2026/2027  
+> **Tecnologías:** ESP32-S3, Wi-Fi, MQTT, Mosquitto, Node-RED, Docker Compose y WSL
+
+---
+
+# 🖥️ 1. Despliegue del Cloudlet e integración de nodos IoT 
+
+
+## 1.1. Arquitectura del Cloudlet
+
+Se ha implementado una arquitectura local formada por un ESP32-S3 y un ordenador que actúa como Cloudlet.
+
+Los elementos principales son:
+
+- **ESP32-S3:** nodo IoT encargado de publicar telemetría MQTT.
+- **Red Wi-Fi:** proporciona conectividad entre el nodo y el Cloudlet.
+- **Windows + WSL:** entorno donde se ejecutan los servicios locales.
+- **Docker Compose:** gestiona el despliegue de los contenedores.
+- **Eclipse Mosquitto:** broker privado MQTT.
+- **Node-RED:** procesamiento de mensajes, supervisión y dashboard.
+
+**📸 Figura 1 — Arquitectura de comunicaciones**
+
+[INSERTAR CAPTURA DEL DIAGRAMA DE ARQUITECTURA]
+
+La comunicación entre ESP32 y Mosquitto se realiza mediante TCP/IP utilizando el puerto MQTT 1883. Node-RED accede al broker a través de la red interna de Docker.
+
+## 1.2. Instalación y configuración del broker MQTT
+
+Se despliega Eclipse Mosquitto utilizando la imagen Docker `eclipse-mosquitto:2`.
+
+El contenedor recibe el nombre `bunkeros-mosquitto` y expone el puerto `1883` del equipo anfitrión, permitiendo la conexión de clientes MQTT desde la red local.
+
+La configuración del broker se proporciona mediante el archivo `mosquitto.conf`.
+
+## 1.3. Instalación y ejecución de Node-RED
+
+Se utiliza la imagen Docker `nodered/node-red:latest`, creando el contenedor `bunkeros-nodered`.
+
+Node-RED expone el puerto `1880`, permitiendo acceder al editor desde el navegador:
+
+`http://localhost:1880`
+
+La ejecución conjunta de ambos servicios se gestiona mediante `docker-compose.yml`.
+
+**📸 Figura 2 — Configuración de Docker Compose**
+
+[INSERTAR CAPTURA DE DOCKER-COMPOSE.YML]
+
+### Verificación del despliegue
+
+Para comprobar el estado de los servicios se utiliza:
+
+```bash
+docker compose ps
+```
+
+La salida obtenida muestra ambos contenedores en ejecución, con Node-RED identificado como saludable.
+
+**📸 Figura 3 — Estado de los contenedores**
+
+[INSERTAR CAPTURA DE DOCKER COMPOSE PS]
+
+## 1.4. Comunicación entre Node-RED y Mosquitto
+
+Los nodos MQTT de Node-RED se configuran utilizando los siguientes parámetros:
+
+| Parámetro | Valor |
+|---|---|
+| Broker | `bunkeros-mosquitto` |
+| Puerto | `1883` |
+| Protocolo | MQTT v3.1.1 |
+| Conexión automática | Habilitada |
+
+La utilización del nombre del contenedor permite que Node-RED se comunique con Mosquitto directamente dentro de la red Docker.
+
+**📸 Figura 4 — Configuración del broker en Node-RED**
+
+[INSERTAR CAPTURA DE LA CONFIGURACIÓN MQTT]
+
+## 1.5. Integración del ESP32-S3 con el Cloudlet
+
+Para comprobar el funcionamiento del sistema se conecta el ESP32-S3 a la misma red Wi-Fi que el ordenador.
+
+Durante las pruebas, el equipo anfitrión dispone de la dirección IP `10.51.57.32`, utilizada por el firmware para establecer la comunicación MQTT.
+
+La configuración del nodo incluye:
+
+```cpp
+#define MQTT_HOST "10.51.57.32"
+#define MQTT_PORT 1883
+#define MQTT_BASE_TOPIC "bunker/g5/zellsito"
+#define DEVICE_ID "esp32-water-01"
+```
+
+**📸 Figura 5 — Conectividad de los dispositivos**
+
+[INSERTAR CAPTURA DE LOS DISPOSITIVOS CONECTADOS AL PUNTO DE ACCESO]
+
+## 1.6. Publicación de telemetría y recepción en Node-RED
+
+Durante las pruebas, el ESP32 publica periódicamente mensajes MQTT con datos del sistema BunkerOS.
+
+Se utilizan los siguientes topics:
+
+| Topic | Información |
+|---|---|
+| `bunker/g5/zellsito/telemetria/ambiente` | Temperatura, humedad, gas y ventilación |
+| `bunker/g5/zellsito/telemetria/hidrico` | Nivel de agua, fugas y estado de válvula |
+
+La información se transmite en mensajes JSON con identificador de dispositivo, valores, estados y marca temporal.
+
+**📸 Figura 6 — Telemetría enviada por el ESP32**
+
+[INSERTAR CAPTURA DEL TERMINAL CON LOS MENSAJES TX]
+
+Para comprobar la recepción de mensajes se utiliza un nodo `debug` en Node-RED, observando la llegada de los objetos JSON publicados por el ESP32.
+
+**📸 Figura 7 — Recepción MQTT en Node-RED**
+
+[INSERTAR CAPTURA DEL DEBUG DE NODE-RED]
+
+**📸 Figura 8 — Comprobación conjunta de transmisión y recepción**
+
+[INSERTAR CAPTURA DEL TERMINAL Y NODE-RED]
+
+
+---
+
+# 🎛️ 2. Dashboard para el control de actuadores 
+
+## 2.1. Interfaz de supervisión y control
+
+Se utiliza el dashboard de BunkerOS en Node-RED para visualizar variables ambientales y ofrecer controles remotos sobre los actuadores.
+
+
+## 2.2. Comunicación de control por MQTT
+
+El control remoto utiliza mensajes MQTT para comunicar las órdenes del dashboard con los nodos IoT.
+
+El funcionamiento esperado comprende:
+
+1. Selección de una orden desde el dashboard.
+2. Publicación del comando MQTT.
+3. Recepción e interpretación por el ESP32.
+4. Actualización del actuador correspondiente.
+5. Confirmación del estado mediante MQTT.
+
+
+## 2.3. Montaje y visualización
+
+En la siguiente evidencia se muestra el montaje experimental del ESP32 junto al dashboard de BunkerOS.
+
+**📸 Figura 9 — Hardware y dashboard**
+
+[INSERTAR FOTOGRAFÍA DEL ESP32 JUNTO A LA PANTALLA]
+
+
+### Enlaces
+
+- **Repositorio del proyecto:** [[BunkerOS — Grupo 5](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627)
+- **Firmware ESP32:** [AÑADIR ENLACE]
+- **Flujos Node-RED:** [AÑADIR ENLACE]
+- **Configuración Docker:** [AÑADIR ENLACE]
+
+---
+
+[[⬅️ Volver a la Wiki de BunkerOS](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/wiki/Home)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/wiki/Home)
