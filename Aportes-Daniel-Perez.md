@@ -115,5 +115,33 @@ A continuación se detalla el desglose de tareas técnicas desarrolladas con evi
 **Archivos del diseño:** disponibles en el repositorio del proyecto, según la organización de carpetas del equipo.
 
 ---
+## ☁️ Práctica 3 — Implementación de la Arquitectura Edge Computing
+
+**Responsables:** Luciano Salgado y Daniel Pérez Pérez  
+**Modalidad:** Trabajo colaborativo mediante videollamadas.
+
+### 8. Despliegue de la infraestructura Cloudlet
+- Adaptación de BunkerOS desde una arquitectura Cloud hacia **Edge Computing**.
+- Configuración de Docker Compose para el despliegue local de **Mosquitto y Node-RED**.
+- Verificación del funcionamiento de los contenedores y servicios.
+
+### 9. Integración y comunicación MQTT
+- Configuración de la conectividad Wi-Fi entre el ESP32-S3 y el Cloudlet.
+- Integración del nodo físico con el broker MQTT local.
+- Pruebas de publicación y recepción de telemetría mediante el monitor serie y Debug de Node-RED.
+
+### 10. Dashboard y control de actuadores
+- Adaptación del dashboard de BunkerOS al entorno local.
+- Integración de los controles de actuadores mediante MQTT.
+- Implementación del control del LED del ESP32 como representación del extractor y gestión lógica del estado de la válvula.
+
+### 11. Documentación y código fuente
+- Organización del firmware ESP32-S3, los flujos Node-RED y los archivos de configuración de Docker.
+- Recopilación de capturas y evidencias de las pruebas realizadas.
+- Documentación de la Práctica 3 en la Wiki de GitHub, incluyendo enlaces al código fuente.
+
+**Resultado:** Implementación de un Cloudlet local funcional, con comunicación MQTT verificada entre el ESP32-S3, Mosquitto y Node-RED, e integración del dashboard para supervisión y control.
+
+---
 
 [⬅️ Volver a la portada de la Wiki](Home)
