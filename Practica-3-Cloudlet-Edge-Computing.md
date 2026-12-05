@@ -28,7 +28,8 @@ Los elementos principales son:
 
 **📸 Figura 1 — Arquitectura de comunicaciones**
 
-[INSERTAR CAPTURA DEL DIAGRAMA DE ARQUITECTURA]
+
+
 
 La comunicación entre ESP32 y Mosquitto se realiza mediante TCP/IP utilizando el puerto MQTT 1883. Node-RED accede al broker a través de la red interna de Docker.
 
