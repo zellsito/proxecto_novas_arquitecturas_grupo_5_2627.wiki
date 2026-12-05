@@ -115,7 +115,7 @@ A continuación se detalla el desglose de tareas técnicas desarrolladas con evi
 **Archivos del diseño:** disponibles en el repositorio del proyecto, según la organización de carpetas del equipo.
 
 ---
-## ☁️ Práctica 3 — Implementación de la Arquitectura Edge Computing
+# ☁️ Práctica 3 — Implementación de la Arquitectura Edge Computing
 
 **Responsables:** Luciano Salgado y Daniel Pérez Pérez  
 **Modalidad:** Trabajo colaborativo mediante videollamadas.
