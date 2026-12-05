@@ -78,6 +78,35 @@ A continuación se detalla el desglose de tareas técnicas desarrolladas con evi
 
 ---
 
+## ☁️ 6. Aportes para la Práctica 3 — Implementación de la Arquitectura Edge Computing
+
+**Responsables:** Luciano Salgado y Daniel Pérez Pérez  
+**Modalidad:** Trabajo colaborativo mediante videollamadas.
+
+### a. Despliegue de la infraestructura Cloudlet
+- Adaptación de BunkerOS desde una arquitectura Cloud hacia **Edge Computing**.
+- Configuración de Docker Compose para el despliegue local de **Mosquitto y Node-RED**.
+- Verificación del funcionamiento de los contenedores y servicios.
+
+### b. Integración y comunicación MQTT
+- Configuración de la conectividad Wi-Fi entre el ESP32-S3 y el Cloudlet.
+- Integración del nodo físico con el broker MQTT local.
+- Pruebas de publicación y recepción de telemetría mediante el monitor serie y Debug de Node-RED.
+
+### c. Dashboard y control de actuadores
+- Adaptación del dashboard de BunkerOS al entorno local.
+- Integración de los controles de actuadores mediante MQTT.
+- Implementación del control del LED del ESP32 como representación del extractor y gestión lógica del estado de la válvula.
+
+### d. Documentación y código fuente
+- Organización del firmware ESP32-S3, los flujos Node-RED y los archivos de configuración de Docker.
+- Recopilación de capturas y evidencias de las pruebas realizadas.
+- Documentación de la Práctica 3 en la Wiki de GitHub, incluyendo enlaces al código fuente.
+
+**Resultado:** Implementación de un Cloudlet local funcional, con comunicación MQTT verificada entre el ESP32-S3, Mosquitto y Node-RED, e integración del dashboard para supervisión y control.
+
+
+---
 ## 💻 6. Scripts de Automatización para ESP32 / Arduino en WSL
 
 Desarrollo de un conjunto de scripts Bash en [`lucianosalgado/scripts/`](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/tree/main/lucianosalgado/scripts) orientados a agilizar el flujo completo de trabajo con placas ESP32 y Arduino desde **WSL (Windows Subsystem for Linux)** mediante `usbipd-win` y `arduino-cli`:
