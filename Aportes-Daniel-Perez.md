@@ -1,7 +1,6 @@
 # 👤 Aportes Individuales — Daniel Pérez Pérez
 
-> **Rol:** DevOps / IoT Simulation Engineer  
-> **DNI:** 35666868D  
+> **Rol:** DevOps / IoT Simulation Engineer   
 > **Asignatura:** Novas Arquitecturas e Paradigmas IoT (Curso 2026 / 2027) — Grupo 5  
 
 ---
