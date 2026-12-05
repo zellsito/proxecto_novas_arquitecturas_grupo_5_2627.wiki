@@ -168,13 +168,24 @@ En la siguiente evidencia se muestra el montaje experimental del ESP32 junto al 
 
 
 
-### Enlaces
+### Código fuente entregado
 
-- **Repositorio del proyecto:** [[BunkerOS — Grupo 5](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627)
-- **Firmware ESP32:** [AÑADIR ENLACE]
-- **Flujos Node-RED:** [AÑADIR ENLACE]
-- **Configuración Docker:** [AÑADIR ENLACE]
+El código de implementación de la arquitectura Edge de BunkerOS está disponible en el repositorio GitHub del Grupo 5.
 
+**Infraestructura Cloudlet**
+- [[Docker Compose — despliegue de Mosquitto y Node-RED](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/docker-compose.yml)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/docker-compose.yml)
+- [[Configuración del broker Mosquitto](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/mosquitto/config/mosquitto.conf)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/mosquitto/config/mosquitto.conf)
+
+**Node-RED y Dashboard**
+- [[Flujos completos de Node-RED](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/flows.json)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/flows.json)
+- [[Diseño del Dashboard BunkerOS](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/ulviyyahasanova/BunkerOS_dashboard.json)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/ulviyyahasanova/BunkerOS_dashboard.json)
+
+**Firmware ESP32-S3**
+- [[Código fuente completo del nodo ESP32-S3](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/tree/main/lucianosalgado/esp32_hidrico)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/tree/main/lucianosalgado/esp32_hidrico)
+- [[Programa principal — esp32_hidrico.ino](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/lucianosalgado/esp32_hidrico/esp32_hidrico.ino)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/lucianosalgado/esp32_hidrico/esp32_hidrico.ino)
+- [[Módulo de comunicaciones — mqtt_transport.cpp](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/lucianosalgado/esp32_hidrico/mqtt_transport.cpp)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/lucianosalgado/esp32_hidrico/mqtt_transport.cpp)
+
+Las credenciales privadas de conexión se almacenan localmente y no se incluyen en el repositorio.
 ---
 
 [[⬅️ Volver a la Wiki de BunkerOS](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/wiki/Home)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/wiki/Home)
