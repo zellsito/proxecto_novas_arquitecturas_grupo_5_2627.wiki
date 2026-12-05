@@ -167,8 +167,8 @@ En la siguiente evidencia se muestra el montaje experimental del ESP32 junto al 
 ![FOTOGRAFÍA DEL ESP32 JUNTO A LA PANTALLA](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Capturas_Pr%C3%A1ctica_3/2026-11-30%20at%2022.04.04.jpeg)
 
 
-
-### Código fuente entregado
+---
+# Código fuente entregado
 
 El código de implementación de la arquitectura Edge de BunkerOS está disponible en el repositorio GitHub del Grupo 5.
 
