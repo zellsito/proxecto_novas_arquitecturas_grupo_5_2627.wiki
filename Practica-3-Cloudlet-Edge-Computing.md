@@ -28,7 +28,7 @@ Los elementos principales son:
 
 **📸 Figura 1 — Arquitectura de comunicaciones**
 
-
+![Arquitectura Cloudlet](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Capturas_Pr%C3%A1ctica_3/2026-11-30%20at%2022.12.03.jpeg)
 
 
 La comunicación entre ESP32 y Mosquitto se realiza mediante TCP/IP utilizando el puerto MQTT 1883. Node-RED accede al broker a través de la red interna de Docker.
@@ -53,7 +53,8 @@ La ejecución conjunta de ambos servicios se gestiona mediante `docker-compose.y
 
 **📸 Figura 2 — Configuración de Docker Compose**
 
-[INSERTAR CAPTURA DE DOCKER-COMPOSE.YML]
+![Configuración de Docker Compose](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Capturas_Pr%C3%A1ctica_3/2026-11-30%20at%2022.03.21%20(5).jpeg)
+
 
 ### Verificación del despliegue
 
@@ -67,7 +68,9 @@ La salida obtenida muestra ambos contenedores en ejecución, con Node-RED identi
 
 **📸 Figura 3 — Estado de los contenedores**
 
-[INSERTAR CAPTURA DE DOCKER COMPOSE PS]
+[Estado de los contenedores]
+![Estado de los contenedores](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Capturas_Pr%C3%A1ctica_3/2026-11-30%20at%2023.28.55.jpeg)
+
 
 ## 1.4. Comunicación entre Node-RED y Mosquitto
 
@@ -84,7 +87,8 @@ La utilización del nombre del contenedor permite que Node-RED se comunique con 
 
 **📸 Figura 4 — Configuración del broker en Node-RED**
 
-[INSERTAR CAPTURA DE LA CONFIGURACIÓN MQTT]
+![Configuración del broker en Node-RED](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Capturas_Pr%C3%A1ctica_3/2026-11-30%20at%2022.03.20.jpeg)
+
 
 ## 1.5. Integración del ESP32-S3 con el Cloudlet
 
@@ -103,7 +107,8 @@ La configuración del nodo incluye:
 
 **📸 Figura 5 — Conectividad de los dispositivos**
 
-[INSERTAR CAPTURA DE LOS DISPOSITIVOS CONECTADOS AL PUNTO DE ACCESO]
+![Conectividad de los dispositivos](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Capturas_Pr%C3%A1ctica_3/2026-11-30%20at%2022.04.03.jpeg)
+
 
 ## 1.6. Publicación de telemetría y recepción en Node-RED
 
@@ -120,17 +125,15 @@ La información se transmite en mensajes JSON con identificador de dispositivo, 
 
 **📸 Figura 6 — Telemetría enviada por el ESP32**
 
-[INSERTAR CAPTURA DEL TERMINAL CON LOS MENSAJES TX]
+![TERMINAL CON LOS MENSAJES TX](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Capturas_Pr%C3%A1ctica_3/2026-11-30%20at%2022.03.21.jpeg)
+
 
 Para comprobar la recepción de mensajes se utiliza un nodo `debug` en Node-RED, observando la llegada de los objetos JSON publicados por el ESP32.
 
 **📸 Figura 7 — Recepción MQTT en Node-RED**
 
-[INSERTAR CAPTURA DEL DEBUG DE NODE-RED]
+![DEBUG DE NODE-RED](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Capturas_Pr%C3%A1ctica_3/2026-11-30%20at%2022.03.21%20(1).jpeg)
 
-**📸 Figura 8 — Comprobación conjunta de transmisión y recepción**
-
-[INSERTAR CAPTURA DEL TERMINAL Y NODE-RED]
 
 
 ---
@@ -159,9 +162,10 @@ El funcionamiento esperado comprende:
 
 En la siguiente evidencia se muestra el montaje experimental del ESP32 junto al dashboard de BunkerOS.
 
-**📸 Figura 9 — Hardware y dashboard**
+**📸 Figura 8 — Hardware y dashboard**
 
-[INSERTAR FOTOGRAFÍA DEL ESP32 JUNTO A LA PANTALLA]
+![FOTOGRAFÍA DEL ESP32 JUNTO A LA PANTALLA](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Capturas_Pr%C3%A1ctica_3/2026-11-30%20at%2022.04.04.jpeg)
+
 
 
 ### Enlaces
