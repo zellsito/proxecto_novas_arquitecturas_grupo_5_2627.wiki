@@ -14,6 +14,7 @@ Para garantizar interoperabilidad y orden entre los microcontroladores ESP32 y e
 | `bunker/g5/telemetria/ambiente` | 0 | `false` | Mediciones de temperatura, humedad relativa y gas |
 | `bunker/g5/telemetria/hidrico` | 0 | `false` | Nivel de reserva de agua (%) y estado de electroválvula |
 | `bunker/g5/telemetria/acceso` | 1 | `true` | Estado actual de la escotilla de entrada (`open` / `closed`) |
+| `bunker/g5/telemetria/co2` | 0 | `false` | Medición local de CO₂ / calidad de aire en superficie (MQ-135 del `esp32-coord-01`) |
 
 ### B. Alertas Críticas y Ambientales (ESP32 $\rightarrow$ Node-RED)
 *Publicación instantánea al detectarse una anomalía física, con retención (`retain: true`) para sincronizar a clientes nuevos y garantizar el ciclo de vida completo de cada incidencia.*
@@ -25,6 +26,7 @@ Para garantizar interoperabilidad y orden entre los microcontroladores ESP32 y e
 | `bunker/g5/alerta/escotilla` | 1 | `true` | `UNAUTHORIZED_HATCH_OPEN` / `HATCH_ALERT_CLEARED` | Apertura no autorizada con perímetro armado / Perímetro asegurado |
 | `bunker/g5/alerta/temperatura` | 1 | `true` | `HIGH_TEMPERATURE` / `TEMPERATURE_NORMAL` | Alerta de temperatura elevada en cabina (>= 25 °C) / Normalizada |
 | `bunker/g5/alerta/humedad` | 1 | `true` | `HIGH_HUMIDITY` / `HUMIDITY_NORMAL` | Alerta de humedad relativa elevada (>= 70 %) / Normalizada |
+| `bunker/g5/alerta/co2` | 1 | `true` | `HIGH_CO2` / `CO2_NORMAL` | Alerta de CO₂ elevado en superficie (>= 1000 ppm, MQ-135) / Normalizado (<= 850 ppm) |
 
 
 ### C. Eventos y Confirmaciones de Actuadores (ESP32 $\rightarrow$ Node-RED)
@@ -72,6 +74,18 @@ Para garantizar interoperabilidad y orden entre los microcontroladores ESP32 y e
 }
 ```
 
+### Telemetría de CO₂ en Superficie (`bunker/g5/telemetria/co2`)
+```json
+{
+  "device_id": "esp32-coord-01",
+  "co2_ppm": 512,
+  "mq135_raw": 560,
+  "alert_active": false,
+  "simulated": false,
+  "timestamp": "2026-12-12T21:55:00Z"
+}
+```
+
 ### Alerta Crítica de Fuga (`bunker/g5/alerta/fuga`)
 ```json
 {
@@ -116,8 +130,8 @@ Todos los tópicos siguen una estructura jerárquica de tres niveles (`<prefijo>
 
 ```text
 bunker/g5/
-├── telemetria/   (Edge → Cloud)  ambiente | hidrico | acceso
-├── alerta/       (Edge → Cloud)  fuga | hidrico | escotilla | temperatura | humedad
+├── telemetria/   (Edge → Cloud)  ambiente | hidrico | acceso | co2
+├── alerta/       (Edge → Cloud)  fuga | hidrico | escotilla | temperatura | humedad | co2
 ├── evento/       (Edge → Cloud)  hidrico | ventilacion | seguridad
 ├── estado/       (Edge → Cloud)  actuadores
 └── control/      (Cloud → Edge)  valvula | ventilacion | seguridad

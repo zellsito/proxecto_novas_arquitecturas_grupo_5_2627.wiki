@@ -34,8 +34,13 @@ Bienvenido a la documentación oficial y base de conocimiento de **BunkerOS**, u
 * 🚀 **[Guía de Ejecución y Codespaces](Guia-de-Ejecucion)**: Instrucciones paso a paso para desplegar Node-RED y Dashboard 2.0.
 
 ### ☁️ Práctica 1
-* ⚙️ **[Implementación en Node-RED](Nodered)**: Explicación detallada de los 4 flujos de trabajo, comunicación WebSocket, ingesta meteorológica, simulación Edge y reglas de interbloqueo.
+* ⚙️ **[Implementación en Node-RED](Practica-1-Implementacion-Node-RED)**: Explicación detallada de los 4 flujos de trabajo, comunicación WebSocket, ingesta meteorológica, simulación Edge y reglas de interbloqueo.
 
 ### 🔧 Práctica 2
-* 🔧 **[Integración Nodos IoT](Integracion-Nodos-IoT)**: Diseño en Fritzing, montaje físico, comunicación MQTT y control remoto de actuadores.
-* 💧 **[ESP32 Hídrico](ESP32-Hidrico)**: Especificación, estructura modular del firmware, tópicos MQTT y simulación del nodo de gestión hídrica (`esp32-water-01`).
+* 🔧 **[Integración Nodos IoT](Practica-2-Integracion-Nodos-IoT)**: Diseño en Fritzing, montaje físico, comunicación MQTT y control remoto de actuadores.
+
+### ☁️ Práctica 3
+* ☁️ **[Cloudlet y Edge Computing](Practica-3-Cloudlet-Edge-Computing)**: Despliegue del Cloudlet local con Docker Compose (Mosquitto + Node-RED).
+
+### 🍓 Práctica 4
+* 🍓 **[Despliegue en Raspberry Pi y Nodos Físicos Reales](Practica-4-Despliegue-Pi-y-Nodos-Reales)**: Puesta en marcha de la Raspberry Pi (`pi-iot`), Nginx en puerto 80 y montaje de los nodos físicos reales.

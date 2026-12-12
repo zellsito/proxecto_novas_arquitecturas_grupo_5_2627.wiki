@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 520" width="940" height="520" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#08141b"/>
+      <stop offset="100%" stop-color="#0d1b24"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="940" height="520" rx="18" fill="url(#bg2)" stroke="#22363f" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="34" fill="#71dec5" font-size="11" font-weight="700" letter-spacing="1.6">PINOUT REAL · config.h (esp32_coordinador)</text>
+  <text x="28" y="56" fill="#e8f2ef" font-size="18" font-weight="800">Esquema de Conexión — FireBeetle 2 ESP32-S3 + LCD 0802A + Buzzer + MQ-135</text>
+
+  <!-- Legend -->
+  <g font-size="10.5" font-weight="600">
+    <circle cx="560" cy="48" r="5" fill="#f66d7a"/><text x="571" y="52" fill="#d0dde0">5V (VCC)</text>
+    <circle cx="642" cy="48" r="5" fill="#e9af6f"/><text x="653" y="52" fill="#d0dde0">3.3V</text>
+    <circle cx="705" cy="48" r="5" fill="#7e949c"/><text x="716" y="52" fill="#d0dde0">GND</text>
+    <circle cx="766" cy="48" r="5" fill="#71dec5"/><text x="777" y="52" fill="#d0dde0">LCD GPIO</text>
+    <circle cx="852" cy="48" r="5" fill="#b7a7e8"/><text x="863" y="52" fill="#d0dde0">Sensor/Buz</text>
+  </g>
+
+  <!-- LEFT: LCD 0802A -->
+  <rect x="26" y="82" width="275" height="410" rx="14" fill="#13222a" stroke="#35665d" stroke-width="1.8"/>
+  <text x="163" y="106" fill="#71dec5" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">DISPLAY LCD 0802A (8×2)</text>
+  <text x="163" y="123" fill="#8fa3a8" font-size="10.5" text-anchor="middle">Modo paralelo 4 bits · Conector 2×7 zigzag</text>
+
+  <!-- LCD 2x7 grid -->
+  <g font-size="10.5" font-weight="600">
+    <!-- Row 1: 1 VSS | 2 VDD -->
+    <rect x="42" y="140" width="114" height="30" rx="6" fill="#1c2a32" stroke="#7e949c" stroke-width="1.6"/>
+    <rect x="47" y="149" width="10" height="10" fill="#7e949c"/>
+    <text x="63" y="159" fill="#e8f2ef">1 VSS → GND</text>
+
+    <rect x="166" y="140" width="119" height="30" rx="6" fill="#2c1d22" stroke="#f66d7a" stroke-width="1.4"/>
+    <text x="176" y="159" fill="#ffb3bb">2 VDD → 5V</text>
+
+    <!-- Row 2: 3 VO | 4 RS -->
+    <rect x="42" y="178" width="114" height="30" rx="6" fill="#1c2a32" stroke="#7e949c"/>
+    <text x="52" y="197" fill="#d0dde0">3 VO → GND</text>
+
+    <rect x="166" y="178" width="119" height="30" rx="6" fill="#14322e" stroke="#71dec5"/>
+    <text x="176" y="197" fill="#7fe2cb">4 RS → D3 (38)</text>
+
+    <!-- Row 3: 5 RW | 6 E -->
+    <rect x="42" y="216" width="114" height="30" rx="6" fill="#1c2a32" stroke="#7e949c"/>
+    <text x="52" y="235" fill="#d0dde0">5 RW → GND*</text>
+
+    <rect x="166" y="216" width="119" height="30" rx="6" fill="#14322e" stroke="#71dec5"/>
+    <text x="176" y="235" fill="#7fe2cb">6 E → D6 (18)</text>
+
+    <!-- Row 4: 7 D0 | 8 D1 -->
+    <rect x="42" y="254" width="114" height="28" rx="6" fill="#101b22" stroke="#25363f" stroke-dasharray="3 3"/>
+    <text x="52" y="272" fill="#5e7680">7 D0 (libre)</text>
+    <rect x="166" y="254" width="119" height="28" rx="6" fill="#101b22" stroke="#25363f" stroke-dasharray="3 3"/>
+    <text x="176" y="272" fill="#5e7680">8 D1 (libre)</text>
+
+    <!-- Row 5: 9 D2 | 10 D3 -->
+    <rect x="42" y="290" width="114" height="28" rx="6" fill="#101b22" stroke="#25363f" stroke-dasharray="3 3"/>
+    <text x="52" y="308" fill="#5e7680">9 D2 (libre)</text>
+    <rect x="166" y="290" width="119" height="28" rx="6" fill="#101b22" stroke="#25363f" stroke-dasharray="3 3"/>
+    <text x="176" y="308" fill="#5e7680">10 D3 (libre)</text>
+
+    <!-- Row 6: 11 D4 | 12 D5 -->
+    <rect x="42" y="326" width="114" height="30" rx="6" fill="#14322e" stroke="#71dec5"/>
+    <text x="52" y="345" fill="#7fe2cb">11 D4 → A0 (4)</text>
+
+    <rect x="166" y="326" width="119" height="30" rx="6" fill="#14322e" stroke="#71dec5"/>
+    <text x="176" y="345" fill="#7fe2cb">12 D5 → A1 (5)</text>
+
+    <!-- Row 7: 13 D6 | 14 D7 -->
+    <rect x="42" y="364" width="114" height="30" rx="6" fill="#14322e" stroke="#71dec5"/>
+    <text x="52" y="383" fill="#7fe2cb">13 D6 → A2 (6)</text>
+
+    <rect x="166" y="364" width="119" height="30" rx="6" fill="#14322e" stroke="#71dec5"/>
+    <text x="176" y="383" fill="#7fe2cb">14 D7 → D5 (7)</text>
+
+    <!-- Backlight note -->
+    <rect x="42" y="406" width="243" height="44" rx="8" fill="#1b262d" stroke="#e9af6f" stroke-dasharray="4 3"/>
+    <text x="54" y="424" fill="#e9af6f" font-size="10">Backlight (si tiene A/K): A → 3.3V · K → GND</text>
+    <text x="54" y="440" fill="#8fa3a8" font-size="9.5">*RW a GND protege los GPIOs 3.3V del ESP32</text>
+
+    <!-- Pin 1 tip -->
+    <text x="42" y="474" fill="#9fbab9" font-size="10">■ Pad cuadrado en PCB = Pin 1 (VSS)</text>
+  </g>
+
+  <!-- CENTER: FireBeetle 2 ESP32-S3 -->
+  <rect x="360" y="82" width="224" height="410" rx="16" fill="#111f28" stroke="#64b5f6" stroke-width="2"/>
+  <rect x="422" y="72" width="100" height="18" rx="4" fill="#263842" stroke="#64b5f6"/>
+  <text x="472" y="85" fill="#c8e1e6" font-size="9.5" font-weight="700" text-anchor="middle">USB-C</text>
+
+  <text x="472" y="114" fill="#64b5f6" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0.8">DFROBOT FIREBEETLE 2</text>
+  <text x="472" y="134" fill="#e8f2ef" font-size="16" font-weight="800" text-anchor="middle">ESP32-S3</text>
+  <text x="472" y="151" fill="#8fa3a8" font-size="10" text-anchor="middle">esp32-coord-01</text>
+
+  <!-- Left Pins on ESP32 (LCD) -->
+  <g font-size="10.5" font-weight="700">
+    <rect x="372" y="172" width="94" height="26" rx="5" fill="#14322e" stroke="#71dec5"/><text x="380" y="189" fill="#7fe2cb">D3 · IO38</text>
+    <rect x="372" y="206" width="94" height="26" rx="5" fill="#14322e" stroke="#71dec5"/><text x="380" y="223" fill="#7fe2cb">D6 · IO18</text>
+    <rect x="372" y="246" width="94" height="26" rx="5" fill="#14322e" stroke="#71dec5"/><text x="380" y="263" fill="#7fe2cb">A0 · IO4</text>
+    <rect x="372" y="280" width="94" height="26" rx="5" fill="#14322e" stroke="#71dec5"/><text x="380" y="297" fill="#7fe2cb">A1 · IO5</text>
+    <rect x="372" y="314" width="94" height="26" rx="5" fill="#14322e" stroke="#71dec5"/><text x="380" y="331" fill="#7fe2cb">A2 · IO6</text>
+    <rect x="372" y="348" width="94" height="26" rx="5" fill="#14322e" stroke="#71dec5"/><text x="380" y="365" fill="#7fe2cb">D5 · IO7</text>
+
+    <!-- Power pins bottom -->
+    <rect x="372" y="396" width="60" height="26" rx="5" fill="#2c1d22" stroke="#f66d7a"/><text x="402" y="413" fill="#ffb3bb" text-anchor="middle">VCC 5V</text>
+    <rect x="442" y="396" width="60" height="26" rx="5" fill="#2c2418" stroke="#e9af6f"/><text x="472" y="413" fill="#e9af6f" text-anchor="middle">3.3V</text>
+    <rect x="512" y="396" width="60" height="26" rx="5" fill="#1c2a32" stroke="#7e949c"/><text x="542" y="413" fill="#d0dde0" text-anchor="middle">GND</text>
+
+    <!-- Right Pins on ESP32 (Buzzer + MQ135) -->
+    <rect x="478" y="190" width="94" height="28" rx="5" fill="#261f38" stroke="#b7a7e8"/><text x="486" y="208" fill="#d7ccff">MO · IO15</text>
+    <rect x="478" y="314" width="94" height="28" rx="5" fill="#261f38" stroke="#b7a7e8"/><text x="486" y="332" fill="#d7ccff">A4 · IO10</text>
+  </g>
+
+  <text x="472" y="454" fill="#8fa3a8" font-size="10" text-anchor="middle">I²C libre: SDA(1), SCL(2)</text>
+  <text x="472" y="470" fill="#8fa3a8" font-size="10" text-anchor="middle">Integrados: LED(21), BTN(47)</text>
+
+  <!-- RIGHT TOP: Buzzer Pasivo -->
+  <rect x="646" y="110" width="268" height="148" rx="14" fill="#13222a" stroke="#b7a7e8" stroke-width="1.8"/>
+  <text x="780" y="135" fill="#b7a7e8" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">BUZZER PASIVO (3.3V)</text>
+  <text x="780" y="153" fill="#8fa3a8" font-size="10.5" text-anchor="middle">Aviso acústico por frecuencia (tone)</text>
+
+  <g font-size="10.5" font-weight="600">
+    <rect x="664" y="168" width="232" height="28" rx="6" fill="#261f38" stroke="#b7a7e8"/>
+    <text x="676" y="186" fill="#d7ccff">+ / S (Señal)  ←  MO (GPIO 15)</text>
+    <rect x="664" y="204" width="232" height="28" rx="6" fill="#1c2a32" stroke="#7e949c"/>
+    <text x="676" y="222" fill="#d0dde0">- / GND  ←  GND (VCC→3.3V si 3 pines)</text>
+  </g>
+
+  <!-- RIGHT BOTTOM: MQ-135 -->
+  <rect x="646" y="286" width="268" height="176" rx="14" fill="#13222a" stroke="#e9af6f" stroke-width="1.8"/>
+  <text x="780" y="311" fill="#e9af6f" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1">KEYESTUDIO MQ-135 (CO₂)</text>
+  <text x="780" y="329" fill="#8fa3a8" font-size="10.5" text-anchor="middle">Sensor analógico calidad de aire / CO₂</text>
+
+  <g font-size="10.5" font-weight="600">
+    <rect x="664" y="344" width="232" height="28" rx="6" fill="#2c1d22" stroke="#f66d7a"/>
+    <text x="676" y="362" fill="#ffb3bb">VCC (V)  ←  VCC (5V)</text>
+    <rect x="664" y="380" width="232" height="28" rx="6" fill="#1c2a32" stroke="#7e949c"/>
+    <text x="676" y="398" fill="#d0dde0">GND (G)  ←  GND</text>
+    <rect x="664" y="416" width="232" height="28" rx="6" fill="#261f38" stroke="#b7a7e8"/>
+    <text x="676" y="434" fill="#d7ccff">AO (S)  →  A4 (GPIO 10 · ADC1)</text>
+  </g>
+
+  <!-- Connecting Wires -->
+  <!-- LCD to ESP32 -->
+  <g stroke="#71dec5" stroke-width="1.8" fill="none">
+    <path d="M 301 193 L 332 193 L 332 185 L 372 185"/>
+    <path d="M 301 231 L 340 231 L 340 219 L 372 219"/>
+    <path d="M 301 341 L 326 341 L 326 259 L 372 259"/>
+    <path d="M 301 350 L 334 350 L 334 293 L 372 293"/>
+    <path d="M 301 375 L 342 375 L 342 327 L 372 327"/>
+    <path d="M 301 384 L 350 384 L 350 361 L 372 361"/>
+  </g>
+  <!-- ESP32 to Buzzer -->
+  <path d="M 572 204 L 614 204 L 614 182 L 646 182" stroke="#b7a7e8" stroke-width="2" fill="none"/>
+  <!-- ESP32 to MQ-135 -->
+  <path d="M 572 328 L 614 328 L 614 430 L 646 430" stroke="#b7a7e8" stroke-width="2" fill="none"/>
+</svg>

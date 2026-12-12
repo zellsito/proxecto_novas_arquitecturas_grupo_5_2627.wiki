@@ -74,7 +74,7 @@ A continuación se detalla el desglose de tareas técnicas desarrolladas con evi
 * **Programación y Conexión del Nodo ESP32 con Hardware Real:** Montaje e implementación del firmware modular del nodo hídrico (`esp32-water-01`) sobre **DFRobot FireBeetle 2 ESP32-S3** (`lucianosalgado/esp32_hidrico/`), estructurado en módulos independientes para sensores, actuador de válvula, Wi-Fi, NTP y consola de pruebas por Monitor Serie.
 * **Comunicación MQTT Embebida:** Desarrollo del transporte MQTT no bloqueante (`PubSubClient` + `ArduinoJson`) con gestión segura de credenciales (`secrets.h`), publicación de telemetría en `bunker/g5/telemetria/hidrico` y ejecución del estado autorizado desde `bunker/g5/estado/actuadores`.
 * **Evaluaciones, Control de Calidad y Testeos:** Pruebas de integración extremo a extremo (ESP32 ↔ Broker Mosquitto ↔ Node-RED ↔ Dashboard 2.0), validación de interbloqueos ante fugas, control de reconexión y automatización del ciclo de compilación/flasheo (`build.sh`, `flash.sh`, `monitor.sh`).
-* **Aportes a la Documentación:** Redacción de la guía técnica del nodo en 💧 **[ESP32 Hídrico](ESP32-Hidrico)**, actualización de [Protocolos y Tópicos MQTT](Protocolos-y-Topicos-MQTT) con la matriz de transición Fase 2 → Fase 3 y reorganización de la Wiki por prácticas.
+* **Aportes a la Documentación:** Actualización de [Protocolos y Tópicos MQTT](Protocolos-y-Topicos-MQTT) con la matriz de transición Fase 2 → Fase 3 y reorganización de la Wiki por prácticas.
 
 ---
 
@@ -105,9 +105,17 @@ A continuación se detalla el desglose de tareas técnicas desarrolladas con evi
 
 **Resultado:** Implementación de un Cloudlet local funcional, con comunicación MQTT verificada entre el ESP32-S3, Mosquitto y Node-RED, e integración del dashboard para supervisión y control.
 
+---
+
+## 🍓 7. Aportes para la Práctica 4 — Despliegue en Raspberry Pi y Nodo Coordinador
+
+* **Despliegue completo en Raspberry Pi (`pi-iot`):** flasheo de microSD con Raspberry Pi Imager (Wi-Fi + SSH `pi-iot`/`pi-iot`), despliegue automatizado del Cloudlet (`deploy-pi.sh --up`) y configuración de **Nginx** como reverse proxy para publicar el Dashboard directamente en el **puerto 80** (`http://192.168.1.130/`).
+* **Desarrollo integral del Nodo Coordinador (`esp32_coordinador`):** montaje físico y firmware modular sobre FireBeetle 2 ESP32-S3 con **LCD 0802A (8×2)**, **buzzer pasivo** y **sensor CO₂ Keyestudio MQ-135**, incluyendo **failover/failback MQTT automático** (`192.168.1.130` Pi ↔ `192.168.1.132` PC cada 5 s).
+* **Actualización de Backend y Dashboard 2.0:** integración de `telemetria/co2` y `alerta/co2` en Node-RED y nueva tarjeta responsiva de **CO₂ / Calidad aire** en el Centro de Control.
+* **Documentación y diagramas:** redacción de 🍓 **[Práctica 4](Practica-4-Despliegue-Pi-y-Nodos-Reales)** y esquemas vectoriales de arquitectura y pinout (`img/p4_arquitectura_pi.svg` y `img/p4_pinout_coordinador.svg`).
 
 ---
-## 💻 6. Scripts de Automatización para ESP32 / Arduino en WSL
+## 💻 8. Scripts de Automatización para ESP32 / Arduino en WSL
 
 Desarrollo de un conjunto de scripts Bash en [`lucianosalgado/scripts/`](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/tree/main/lucianosalgado/scripts) orientados a agilizar el flujo completo de trabajo con placas ESP32 y Arduino desde **WSL (Windows Subsystem for Linux)** mediante `usbipd-win` y `arduino-cli`:
 

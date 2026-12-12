@@ -68,7 +68,6 @@ El nodo diseñado en el apartado anterior se construyó físicamente sobre proto
 
 ![Montaje físico del nodo ESP32-S3 con sensores SCD30 y SEN0193](img/esp32-1.jpeg)
 
-*(Ver documentación detallada del firmware en 💧 [ESP32 Hídrico](ESP32-Hidrico).)*
 
 
 ---
@@ -157,7 +156,7 @@ Dashboard 2.0 (Encender / Apagar / Automático)
 
 | Recurso | Ubicación en el repositorio | Descripción |
 | :--- | :--- | :--- |
-| **Firmware del nodo ESP32-S3 (apartados 3 y 4)** | 📂 [`lucianosalgado/esp32_hidrico/`](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/tree/main/lucianosalgado/esp32_hidrico) | Código modular C++/Arduino (sensores `SCD30`/`SEN0193`, Wi-Fi, NTP, MQTT bidireccional, actuación `GPIO 21` y consola serie). Ver detalle en 💧 [ESP32 Hídrico](ESP32-Hidrico). |
+| **Firmware del nodo ESP32-S3 (apartados 3 y 4)** | 📂 [`lucianosalgado/esp32_hidrico/`](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/tree/main/lucianosalgado/esp32_hidrico) | Código modular C++/Arduino (sensores `SCD30`/`SEN0193`, Wi-Fi, NTP, MQTT bidireccional, actuación `GPIO 21` y consola serie). |
 | **Scripts de compilación y flasheo (WSL)** | 📂 [`lucianosalgado/scripts/`](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/tree/main/lucianosalgado/scripts) | Automatización de montaje USB (`mount.sh`), compilación (`build.sh`), flasheo (`flash.sh`) y monitor serie (`monitor.sh`). |
 | **Flujos de Node-RED (Cloud + Coordinador + Dashboard)** | 📄 [`flows.json`](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/flows.json) | Backend MQTT, integración OpenWeatherMap, Coordinador Edge con interbloqueos y Dashboard 2.0. |
 | **Diseño electrónico Fritzing (`.fzz`)** | 📄 [`danielperez/BunkerOS_NodoHidrico_v3.fzz`](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/BunkerOS_NodoHidrico_v3.fzz) | Modelo completo en Fritzing (Breadboard, Schematic y PCB). |

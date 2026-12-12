@@ -1,4 +1,4 @@
-☁️ Práctica 3 — Rediseño de la Arquitectura para Edge Computing
+# ☁️ Práctica 3 — Rediseño de la Arquitectura para Edge Computing
 
 ---
 # 📋 Objetivo de la práctica
@@ -28,7 +28,7 @@ Los elementos principales son:
 
 **📸 Figura 1 — Arquitectura de comunicaciones**
 
-![Arquitectura Cloudlet](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Capturas_Pr%C3%A1ctica_3/2026-11-30%20at%2022.12.03.jpeg)
+![Arquitectura Cloudlet](img/p3_fig1_arquitectura.jpeg)
 
 
 La comunicación entre ESP32 y Mosquitto se realiza mediante TCP/IP utilizando el puerto MQTT 1883. Node-RED accede al broker a través de la red interna de Docker.
@@ -53,7 +53,7 @@ La ejecución conjunta de ambos servicios se gestiona mediante `docker-compose.y
 
 **📸 Figura 2 — Configuración de Docker Compose**
 
-![Configuración de Docker Compose](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Capturas_Pr%C3%A1ctica_3/2026-11-30%20at%2022.03.21%20(5).jpeg)
+![Configuración de Docker Compose](img/p3_fig2_docker_compose.jpeg)
 
 
 ### Verificación del despliegue
@@ -68,8 +68,7 @@ La salida obtenida muestra ambos contenedores en ejecución, con Node-RED identi
 
 **📸 Figura 3 — Estado de los contenedores**
 
-[Estado de los contenedores]
-![Estado de los contenedores](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Capturas_Pr%C3%A1ctica_3/2026-11-30%20at%2023.28.55.jpeg)
+![Estado de los contenedores](img/p3_fig3_contenedores.jpeg)
 
 
 ## 1.4. Comunicación entre Node-RED y Mosquitto
@@ -87,7 +86,7 @@ La utilización del nombre del contenedor permite que Node-RED se comunique con 
 
 **📸 Figura 4 — Configuración del broker en Node-RED**
 
-![Configuración del broker en Node-RED](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Capturas_Pr%C3%A1ctica_3/2026-11-30%20at%2022.03.20.jpeg)
+![Configuración del broker en Node-RED](img/p3_fig4_broker_nodered.jpeg)
 
 
 ## 1.5. Integración del ESP32-S3 con el Cloudlet
@@ -107,7 +106,7 @@ La configuración del nodo incluye:
 
 **📸 Figura 5 — Conectividad de los dispositivos**
 
-![Conectividad de los dispositivos](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Capturas_Pr%C3%A1ctica_3/2026-11-30%20at%2022.04.03.jpeg)
+![Conectividad de los dispositivos](img/p3_fig5_conectividad.jpeg)
 
 
 ## 1.6. Publicación de telemetría y recepción en Node-RED
@@ -125,14 +124,14 @@ La información se transmite en mensajes JSON con identificador de dispositivo, 
 
 **📸 Figura 6 — Telemetría enviada por el ESP32**
 
-![TERMINAL CON LOS MENSAJES TX](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Capturas_Pr%C3%A1ctica_3/2026-11-30%20at%2022.03.21.jpeg)
+![Terminal con los mensajes TX](img/p3_fig6_telemetria_tx.jpeg)
 
 
 Para comprobar la recepción de mensajes se utiliza un nodo `debug` en Node-RED, observando la llegada de los objetos JSON publicados por el ESP32.
 
 **📸 Figura 7 — Recepción MQTT en Node-RED**
 
-![DEBUG DE NODE-RED](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Capturas_Pr%C3%A1ctica_3/2026-11-30%20at%2022.03.21%20(1).jpeg)
+![Debug de Node-RED](img/p3_fig7_debug_nodered.jpeg)
 
 
 
@@ -164,7 +163,7 @@ En la siguiente evidencia se muestra el montaje experimental del ESP32 junto al 
 
 **📸 Figura 8 — Hardware y dashboard**
 
-![FOTOGRAFÍA DEL ESP32 JUNTO A LA PANTALLA](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/danielperez/Capturas_Pr%C3%A1ctica_3/2026-11-30%20at%2022.04.04.jpeg)
+![Fotografía del ESP32 junto a la pantalla](img/p3_fig8_hardware_dashboard.jpeg)
 
 
 ---
@@ -173,19 +172,20 @@ En la siguiente evidencia se muestra el montaje experimental del ESP32 junto al 
 El código de implementación de la arquitectura Edge de BunkerOS está disponible en el repositorio GitHub del Grupo 5.
 
 **Infraestructura Cloudlet**
-- [[Docker Compose — despliegue de Mosquitto y Node-RED](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/docker-compose.yml)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/docker-compose.yml)
-- [[Configuración del broker Mosquitto](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/mosquitto/config/mosquitto.conf)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/mosquitto/config/mosquitto.conf)
+- [Docker Compose — despliegue de Mosquitto y Node-RED](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/pi-iot/docker-compose.yml)
+- [Configuración del broker Mosquitto](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/pi-iot/mosquitto/config/mosquitto.conf)
 
 **Node-RED y Dashboard**
-- [[Flujos completos de Node-RED](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/flows.json)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/flows.json)
-- [[Diseño del Dashboard BunkerOS](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/ulviyyahasanova/BunkerOS_dashboard.json)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/ulviyyahasanova/BunkerOS_dashboard.json)
+- [Flujos completos de Node-RED](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/pi-iot/flows.json)
+- [Diseño del Dashboard BunkerOS](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/ulviyyahasanova/BunkerOS_dashboard.json)
 
 **Firmware ESP32-S3**
-- [[Código fuente completo del nodo ESP32-S3](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/tree/main/lucianosalgado/esp32_hidrico)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/tree/main/lucianosalgado/esp32_hidrico)
-- [[Programa principal — esp32_hidrico.ino](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/lucianosalgado/esp32_hidrico/esp32_hidrico.ino)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/lucianosalgado/esp32_hidrico/esp32_hidrico.ino)
-- [[Módulo de comunicaciones — mqtt_transport.cpp](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/lucianosalgado/esp32_hidrico/mqtt_transport.cpp)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/lucianosalgado/esp32_hidrico/mqtt_transport.cpp)
+- [Código fuente completo del nodo ESP32-S3](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/tree/main/lucianosalgado/esp32_hidrico)
+- [Programa principal — esp32_hidrico.ino](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/lucianosalgado/esp32_hidrico/esp32_hidrico.ino)
+- [Módulo de comunicaciones — mqtt_transport.cpp](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/blob/main/lucianosalgado/esp32_hidrico/mqtt_transport.cpp)
 
 Las credenciales privadas de conexión se almacenan localmente y no se incluyen en el repositorio.
+
 ---
 
-[[⬅️ Volver a la Wiki de BunkerOS](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/wiki/Home)](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/wiki/Home)
+[⬅️ Volver a la Wiki de BunkerOS](Home)
