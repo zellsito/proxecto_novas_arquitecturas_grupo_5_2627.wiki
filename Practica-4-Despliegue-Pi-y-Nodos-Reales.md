@@ -90,21 +90,60 @@ Montado sobre **DFRobot FireBeetle 2 ESP32-S3** con pantalla local, alerta sonor
 
 ### 3.2. Nodo Ambiente (`esp32-env-01`)
 
-> 🚧 *Sección reservada para documentar el pinaje definitivo y evidencias del Nodo Ambiente (Temperatura, Humedad, Escotilla y Extractor).*
+Implementado sobre **DFRobot FireBeetle 2 ESP32-S3** con sensor de temperatura y humedad **DHT11**, sensor magnético **Reed Switch** para detectar la apertura de la escotilla y **relé Keyestudio** para el control físico del extractor. Incorpora comunicación MQTT mediante Wi-Fi y **failover/failback automático** (Fog `.130` ↔ Cloudlet `.132`).
 
-> 📸 **[PENDIENTE]** Guardar foto real del Nodo Ambiente en `wiki_repo/img/p4_nodo_ambiente.jpg`
->
-> ![Nodo Ambiente Real](img/p4_nodo_ambiente.jpg)
+![Pinout Nodo Ambiente](img/p4_pinout_ambiente.png)
 
----
+| Componente | GPIO / Conexión | Alimentación | Función |
+| :--- | :--- | :---: | :--- |
+| **DHT11 Keyestudio** | `DATA → A0 (GPIO 4)` | `3,3 V`* | Medición de temperatura y humedad |
+| **Reed Switch Keyestudio** | `S → A1 (GPIO 5)` | `3,3 V` | Detección de apertura y cierre de la escotilla |
+| **Relé Keyestudio (1 canal)** | `S → GPIO 18` | `5 V (VCC USB)` | Control físico del extractor |
+
+*La tensión del DHT11 debe corresponder a la variante del módulo utilizada y al acondicionamiento de su señal.
+
+#### Montaje físico real
+
+![Montaje completo del Nodo Ambiente](img/p4_daniel_ambiente_montaje.png)
+
+#### Pruebas de funcionamiento y telemetría MQTT
+
+Se verificó la lectura del DHT11, la detección de apertura/cierre mediante Reed Switch y la publicación de telemetría real en `bunker/g5/telemetria/ambiente` y `bunker/g5/telemetria/acceso`, con identificación `esp32-env-01` y `simulated: false`.
+
+![Telemetría ambiental y estado de escotilla](img/p4_daniel_ambiente_mqtt.png)
+
 
 ### 3.3. Nodo Hídrico (`esp32-water-01`)
 
-> 🚧 *Sección reservada para documentar el montaje definitivo y evidencias del Nodo Hídrico (Nivel de agua, Fuga en suelo y Electroválvula).*
+Implementado sobre **ESP32 Dev Module (ESP32-WROOM-32)** con sensor ultrasónico **HC-SR04** para estimar el nivel de agua, **sensor de fugas Keyestudio** y **servomotor SG90** como representación de una válvula. Incorpora control local del actuador, comunicación MQTT y **failover/failback automático** (Fog `.130` ↔ Cloudlet `.132`).
 
-> 📸 **[PENDIENTE]** Guardar foto real del Nodo Hídrico en `wiki_repo/img/p4_nodo_hidrico.jpg`
->
-> ![Nodo Hídrico Real](img/p4_nodo_hidrico.jpg)
+![Pinout Nodo Hídrico](img/p4_pinout_hidrico.png)
+
+| Componente | GPIO / Conexión | Alimentación | Función |
+| :--- | :--- | :---: | :--- |
+| **HC-SR04** | `TRIG → GPIO 26`, `ECHO → GPIO 25` (mediante divisor resistivo) | `5 V` | Medición del nivel del depósito |
+| **Sensor de fugas Keyestudio** | `S/AO → GPIO 34 (ADC)` | `3,3 V` | Detección de presencia de agua |
+| **Servomotor SG90** | `PWM → GPIO 18` | `5 V` | Apertura y cierre de válvula simulada |
+
+#### Montaje físico real
+
+![Montaje completo del Nodo Hídrico](img/p4_daniel_hidrico_montaje.png)
+
+#### Pruebas de funcionamiento y telemetría MQTT
+
+Se verificaron las mediciones de distancia y nivel de agua mediante HC-SR04, la lectura del sensor de fugas y el accionamiento del servomotor. Los valores se publicaron en `bunker/g5/telemetria/hidrico` y se recibieron estados de control desde `bunker/g5/estado/actuadores`, con identificación `esp32-water-01` y `simulated: false`.
+
+![Telemetría y control del Nodo Hídrico](img/p4_daniel_hidrico_mqtt.png)
+
+### Pruebas de Failover y Failback por Monitor Serie de Ambos Nodos (Fog `.130` ↔ Cloudlet `.132`)
+
+**Failover automático (`.130` → `.132`):** al interrumpir el broker Fog, el nodo recuperó la comunicación MQTT mediante el Cloudlet. Se verificó también la recepción de órdenes de ventilación.
+
+![Failover de ambos nodos](img/p4_daniel_failover.png)
+
+**Failback automático (`.132` → `.130`):** tras restablecer el Fog, el nodo recuperó la conexión prioritaria y continuó publicando telemetría.
+
+![Failback de ambos nodos](img/p4_daniel_failback.png)
 
 ---
 
