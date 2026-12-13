@@ -112,6 +112,16 @@ Se verificó la lectura del DHT11, la detección de apertura/cierre mediante Ree
 
 ![Telemetría ambiental y estado de escotilla](img/p4_daniel_ambiente_mqtt.png)
 
+#### Pruebas de Failover y Failback por Monitor Serie  (Fog `.130` ↔ Cloudlet `.132`)
+
+**Failover automático (`.130` → `.132`):** al interrumpir el broker Fog, el nodo recuperó la comunicación MQTT mediante el Cloudlet. Se verificó también la recepción de órdenes de ventilación.
+
+![Failover de ambos nodos](img/p4_daniel_failover_ambiente.png)
+
+**Failback automático (`.132` → `.130`):** tras restablecer el Fog, el nodo recuperó la conexión prioritaria y continuó publicando telemetría.
+
+![Failback de ambos nodos](img/p4_daniel_failback_ambiente.png)
+
 
 ### 3.3. Nodo Hídrico (`esp32-water-01`)
 
@@ -135,15 +145,15 @@ Se verificaron las mediciones de distancia y nivel de agua mediante HC-SR04, la 
 
 ![Telemetría y control del Nodo Hídrico](img/p4_daniel_hidrico_mqtt.png)
 
-### Pruebas de Failover y Failback por Monitor Serie de Ambos Nodos (Fog `.130` ↔ Cloudlet `.132`)
+### Pruebas de Failover y Failback por Monitor Serie (Fog `.130` ↔ Cloudlet `.132`)
 
 **Failover automático (`.130` → `.132`):** al interrumpir el broker Fog, el nodo recuperó la comunicación MQTT mediante el Cloudlet. Se verificó también la recepción de órdenes de ventilación.
 
-![Failover de ambos nodos](img/p4_daniel_failover.png)
+![Failover de ambos nodos](img/p4_daniel_failover_hidrico.png)
 
 **Failback automático (`.132` → `.130`):** tras restablecer el Fog, el nodo recuperó la conexión prioritaria y continuó publicando telemetría.
 
-![Failback de ambos nodos](img/p4_daniel_failback.png)
+![Failback de ambos nodos](img/p4_daniel_failback_hidrico.png)
 
 ---
 
