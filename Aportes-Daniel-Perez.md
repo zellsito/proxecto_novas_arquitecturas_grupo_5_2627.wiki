@@ -143,4 +143,52 @@ A continuación se detalla el desglose de tareas técnicas desarrolladas con evi
 
 ---
 
+## 🍓 Aportes para la Práctica 4 — Implementación de Nodos Físicos y Resiliencia MQTT
+
+**Responsable:** Daniel Pérez Pérez  
+**Entorno de desarrollo:** Visual Studio Code, PlatformIO y Arduino Framework (C++).
+
+### a. Implementación física del nodo ambiental
+
+- Montaje e integración de un **DFRobot FireBeetle 2 ESP32-S3** con sensor DHT11 para temperatura y humedad, Reed Switch para detección de apertura de escotilla y relé Keyestudio para el accionamiento del extractor.
+- Desarrollo y validación del firmware de lectura de sensores y control del actuador físico.
+- Comprobación individual de los componentes y posterior integración de todas las funciones en un único nodo.
+- Verificación de las mediciones y de los cambios de estado mediante el monitor serie de PlatformIO.
+
+### b. Implementación física del nodo hídrico
+
+- Montaje de un segundo nodo independiente, basado en **ESP32 Dev Module**, con sensor ultrasónico HC-SR04, detector de fugas de agua Keyestudio y servomotor SG90.
+- Desarrollo del firmware para la medición del nivel del depósito, detección de fugas y accionamiento de una válvula simulada mediante el servomotor.
+- Incorporación de acondicionamiento de señal para la entrada ECHO del HC-SR04 y lógica de control local para el cierre ante detección de fuga.
+- Validación de las mediciones, publicación de estados y recepción de órdenes de apertura y cierre.
+
+### c. Integración de los nodos con la arquitectura MQTT
+
+- Configuración de la conectividad Wi-Fi de ambos ESP32 y comunicación con el broker Mosquitto.
+- Integración de las mediciones reales en la arquitectura BunkerOS, utilizando el prefijo MQTT `bunker/g5`.
+- Publicación de telemetría ambiental, acceso y nivel de agua, con identificación independiente de los dispositivos `esp32-env-01` y `esp32-water-01`.
+- Suscripción a los estados autorizados de actuadores publicados por Node-RED, comprobando el control del relé y del servomotor.
+
+### d. Implementación y validación de fail-over/fail-back
+
+- Adaptación de los dos firmwares para incorporar **conmutación automática entre el broker Fog de la Raspberry Pi y el Cloudlet de respaldo**.
+- Configuración de prioridad para el broker Fog y recuperación de la comunicación mediante el Cloudlet ante una interrupción.
+- Incorporación del retorno automático al broker principal cuando vuelve a estar disponible.
+- Realización de pruebas experimentales con ambos ESP32 funcionando simultáneamente, comprobando mediante monitor serie el cambio de broker, la continuidad de publicación de telemetría y la recepción de órdenes MQTT.
+
+### e. Gestión de código y documentación
+
+- Organización y publicación de los dos proyectos PlatformIO en el repositorio GitHub del Grupo 5, incluyendo el firmware C++, las dependencias y la configuración de los proyectos, sin exponer credenciales privadas.
+- Elaboración de los esquemas de conexiones y recopilación de fotografías de los montajes físicos y capturas de las pruebas.
+- Documentación de los apartados **3.2. Nodo Ambiente** y **3.3. Nodo Hídrico** de la Wiki, incluyendo montaje, componentes, pinaje, telemetría y evidencias de resiliencia.
+
+**Código fuente:**
+- [Firmware del nodo ambiental](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/tree/main/danielperez/firmware/BunkerOS_Nodo_Ambiente).
+- [Firmware del nodo hídrico](https://github.com/zellsito/proxecto_novas_arquitecturas_grupo_5_2627/tree/main/danielperez/firmware/BunkerOS_Nodo_Hidrico).
+
+**Evidencias:** [Práctica 4 — Despliegue en Raspberry Pi y Nodos Físicos Reales](Practica-4-Despliegue-Pi-y-Nodos-Reales).
+
+**Resultado:** implementación y validación experimental de dos nodos ESP32 físicos e independientes, integrados en la infraestructura MQTT de BunkerOS y con capacidad de conmutar automáticamente entre los brokers Fog y Cloudlet, conservando el funcionamiento local de sensores y actuadores.
+---
+
 [⬅️ Volver a la portada de la Wiki](Home)
